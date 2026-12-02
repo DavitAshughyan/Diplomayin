@@ -5,7 +5,14 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
+from sqlalchemy.orm import DeclarativeBase
+
 from app.core.config import settings
+
+
+class Base(DeclarativeBase):
+    """Base class for all SQLAlchemy 2.0 ORM models."""
+    pass
 
 engine = create_async_engine(
     settings.DATABASE_URL,

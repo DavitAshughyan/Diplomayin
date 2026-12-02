@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import field_validator
+from urllib.parse import quote_plus
 import json
 
 
@@ -16,7 +17,18 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "change-me-in-production"
 
     # PostgreSQL (Neon)
-    DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost:5432/diplomayin"
+    DB_HOST: str = "localhost"
+    DB_PORT: int = 5432
+    DB_NAME: str = "diplomayin"
+    DB_USER: str = "user"
+    DB_PASSWORD: str = "password"
+    DB_SSLMODE: str = "disable"
+
+    @property
+    def DATABASE_URL(self) -> str:
+        password = quote_plus(self.DB_PASSWORD)
+        ssl_query = f"?ssl={self.DB_SSLMODE}" if self.DB_SSLMODE else ""
+        return f"postgresql+asyncpg://{self.DB_USER}:{password}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}{ssl_query}"
 
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
