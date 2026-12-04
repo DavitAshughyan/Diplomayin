@@ -99,6 +99,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["lesson_id"], ["lessons.id"], ondelete="CASCADE"),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("user_id", "lesson_id", name="uq_user_progress_user_lesson"),
     )
     op.create_index(op.f("ix_user_progress_lesson_id"), "user_progress", ["lesson_id"], unique=False)
     op.create_index(op.f("ix_user_progress_user_id"), "user_progress", ["user_id"], unique=False)
@@ -144,6 +145,7 @@ def upgrade() -> None:
         sa.Column("status", sa.String(length=50), nullable=False),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("user_id", "plan_date", name="uq_daily_plans_user_date"),
     )
     op.create_index(op.f("ix_daily_plans_plan_date"), "daily_plans", ["plan_date"], unique=False)
     op.create_index(op.f("ix_daily_plans_user_id"), "daily_plans", ["user_id"], unique=False)
