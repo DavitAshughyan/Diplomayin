@@ -1,17 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ApiError, useAuth } from "@/lib/auth-context";
 
 export function LoginForm() {
   const router = useRouter();
   const { login } = useAuth();
+  const tAuth = useTranslations("Auth");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,16 +41,16 @@ export function LoginForm() {
 
   return (
     <AuthFormCard
-      title="Welcome back"
-      subtitle="Sign in with your email and password to continue."
+      title={tAuth("loginTitle")}
+      subtitle={tAuth("loginSubtitle")}
       footer={
         <span>
-          Don&apos;t have an account?{" "}
+          {tAuth("noAccount")}{" "}
           <Link
             href="/register"
             className="font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-zinc-50"
           >
-            Create one
+            {tAuth("createOne")}
           </Link>
         </span>
       }

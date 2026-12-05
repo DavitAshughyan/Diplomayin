@@ -1,18 +1,20 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ApiError, useAuth } from "@/lib/auth-context";
 
 export function ResetPasswordForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { resetPassword } = useAuth();
+  const tAuth = useTranslations("Auth");
 
   const [token, setToken] = useState(searchParams.get("token") ?? "");
   const [newPassword, setNewPassword] = useState("");
@@ -54,15 +56,15 @@ export function ResetPasswordForm() {
 
   return (
     <AuthFormCard
-      title="Set a new password"
-      subtitle="Enter your reset token and choose a new password."
+      title={tAuth("resetTitle")}
+      subtitle={tAuth("resetSubtitle")}
       footer={
         <span>
           <Link
             href="/login"
             className="font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-zinc-50"
           >
-            Back to sign in
+            {tAuth("backToSignIn")}
           </Link>
         </span>
       }

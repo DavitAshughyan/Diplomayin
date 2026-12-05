@@ -1,40 +1,43 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { BookMarked, Flame, LayoutDashboard, Settings, Target } from "lucide-react";
 
+import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth-context";
-
-const SUBSECTIONS = [
-  {
-    title: "Learning Path",
-    description: "Completed lessons, topic quizzes, submitted answers, and study statistics.",
-    icon: BookMarked,
-  },
-  {
-    title: "User Progress",
-    description: "Mastered skills, CEFR milestones, and areas needing extra practice.",
-    icon: Target,
-  },
-  {
-    title: "Mistake Analysis & Review",
-    description: "Categorized error log with AI-assisted explanations and spaced review.",
-    icon: Flame,
-  },
-  {
-    title: "Profile & Preferences",
-    description: "Interface language, current & target CEFR levels, and topic interests.",
-    icon: Settings,
-  },
-];
 
 export function LearningSpaceView() {
   const { user, isLoading } = useAuth();
+  const t = useTranslations("LearningSpace");
+  const tCommon = useTranslations("Common");
+
+  const subsections = [
+    {
+      title: t("learningPathTitle"),
+      description: t("learningPathDesc"),
+      icon: BookMarked,
+    },
+    {
+      title: t("progressTitle"),
+      description: t("progressDesc"),
+      icon: Target,
+    },
+    {
+      title: t("mistakeTitle"),
+      description: t("mistakeDesc"),
+      icon: Flame,
+    },
+    {
+      title: t("profileTitle"),
+      description: t("profileDesc"),
+      icon: Settings,
+    },
+  ];
 
   if (isLoading) {
     return (
       <div className="rounded-2xl border border-zinc-200 bg-white p-8 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-        Loading your learning space...
+        {t("loading")}
       </div>
     );
   }
@@ -42,23 +45,20 @@ export function LearningSpaceView() {
   if (!user) {
     return (
       <div className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
-        <h1 className="text-2xl font-bold text-zinc-950 dark:text-zinc-50">My Learning Space</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Sign in or create an account to access your personalized daily plan, progress tracking,
-          and mistake analysis.
-        </p>
+        <h1 className="text-2xl font-bold text-zinc-950 dark:text-zinc-50">{t("title")}</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("signInPrompt")}</p>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/login"
             className="inline-flex h-9 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950"
           >
-            Sign in
+            {tCommon("signIn")}
           </Link>
           <Link
             href="/register"
             className="inline-flex h-9 items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
           >
-            Create account
+            {tCommon("createAccount")}
           </Link>
         </div>
       </div>
@@ -74,15 +74,17 @@ export function LearningSpaceView() {
           </span>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-              My Learning Space
+              {t("title")}
             </h1>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Signed in as {user.email}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              {t("signedInAs")} {user.email}
+            </p>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {SUBSECTIONS.map((item) => {
+        {subsections.map((item) => {
           const Icon = item.icon;
           return (
             <div

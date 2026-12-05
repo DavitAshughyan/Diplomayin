@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
 import { SectionIcon } from "@/components/layout/SectionIcon";
+import { Link } from "@/i18n/navigation";
 import { ALL_PUBLIC_SECTIONS, type LearningSection } from "@/lib/sections";
 
 const CEFR_LEVELS = ["A0", "A1", "A2", "B1", "B2"] as const;
@@ -15,21 +16,37 @@ export function getSectionBySlug(slug: string): LearningSection {
   return found;
 }
 
-export function buildSectionMetadata(slug: string): Metadata {
+export async function buildSectionMetadata(slug: string, locale: string): Promise<Metadata> {
   const section = getSectionBySlug(slug);
+  const tSections = await getTranslations({ locale, namespace: "Sections" });
+  const title = tSections(`${slug}.title`);
+  const description = tSections(`${slug}.seoDescription`);
+
   return {
-    title: section.title,
-    description: section.seoDescription,
+    title,
+    description,
     openGraph: {
-      title: `${section.title} | Learn English with AI`,
-      description: section.seoDescription,
-      url: section.href,
+      title: `${title} | Learn English with AI`,
+      description,
+      url: `/${locale}${section.href}`,
     },
   };
 }
 
-export function SectionOverviewPage({ slug }: { slug: string }) {
+export async function SectionOverviewPage({
+  slug,
+  locale,
+}: {
+  slug: string;
+  locale: string;
+}) {
   const section = getSectionBySlug(slug);
+  const tCommon = await getTranslations({ locale, namespace: "Common" });
+  const tSections = await getTranslations({ locale, namespace: "Sections" });
+
+  const title = tSections(`${slug}.title`);
+  const seoDescription = tSections(`${slug}.seoDescription`);
+  const highlights = tSections.raw(`${slug}.highlights`) as string[];
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
@@ -38,7 +55,7 @@ export function SectionOverviewPage({ slug }: { slug: string }) {
         className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        <span>Back to all sections</span>
+        <span>{tCommon("backToSections")}</span>
       </Link>
 
       <section className="space-y-6 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-10 dark:border-zinc-800 dark:bg-zinc-900">
@@ -49,25 +66,27 @@ export function SectionOverviewPage({ slug }: { slug: string }) {
             </span>
             <div>
               <p className="text-xs font-medium tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
-                {section.category === "core" ? "Core Learning Track" : "Featured Module"}
+                {section.category === "core"
+                  ? tCommon("coreTrackBadge")
+                  : tCommon("featuredModuleBadge")}
               </p>
               <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
-                {section.title}
+                {title}
               </h1>
             </div>
           </div>
 
           <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
-            Levels {section.levels}
+            {tCommon("levelsPrefix")} {section.levels}
           </span>
         </div>
 
         <p className="max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {section.seoDescription}
+          {seoDescription}
         </p>
 
         <div className="grid gap-3 pt-2 sm:grid-cols-3">
-          {section.highlights.map((highlight) => (
+          {highlights.map((highlight) => (
             <div
               key={highlight}
               className="flex items-start gap-2.5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
@@ -83,7 +102,7 @@ export function SectionOverviewPage({ slug }: { slug: string }) {
 
         <div className="space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            Supported CEFR Levels
+            {tCommon("supportedLevels")}
           </h2>
           <div className="flex flex-wrap gap-2">
             {CEFR_LEVELS.map((level) => (

@@ -1,15 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { Link } from "@/i18n/navigation";
 import { ApiError, useAuth } from "@/lib/auth-context";
 
 export function ForgotPasswordForm() {
   const { forgotPassword } = useAuth();
+  const tAuth = useTranslations("Auth");
 
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -43,16 +45,16 @@ export function ForgotPasswordForm() {
 
   return (
     <AuthFormCard
-      title="Reset your password"
-      subtitle="Enter your email address and we will send you a password reset link."
+      title={tAuth("forgotTitle")}
+      subtitle={tAuth("forgotSubtitle")}
       footer={
         <span>
-          Remembered your password?{" "}
+          {tAuth("rememberedPassword")}{" "}
           <Link
             href="/login"
             className="font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-zinc-50"
           >
-            Back to sign in
+            {tAuth("backToSignIn")}
           </Link>
         </span>
       }

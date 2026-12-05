@@ -1,0 +1,177 @@
+{
+  "Common": {
+    "brand": "Learn English",
+    "brandFull": "Learn English with AI",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "getStarted": "Get started",
+    "createAccount": "Create account",
+    "backToSections": "Back to all sections",
+    "loading": "Loading...",
+    "language": "Language",
+    "levelsPrefix": "Levels",
+    "supportedLevels": "Supported CEFR Levels",
+    "coreTrackBadge": "Core Learning Track",
+    "featuredModuleBadge": "Featured Module"
+  },
+  "Nav": {
+    "grammar": "Grammar",
+    "vocabulary": "Vocabulary",
+    "listening": "Listening",
+    "reading": "Reading",
+    "writing": "Writing",
+    "speaking": "Speaking",
+    "songs": "Songs",
+    "exams": "Tests & Exams",
+    "learningSpace": "My Learning Space",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "Home": {
+    "metaTitle": "Learn English with AI — Interactive Tracks from A0 to B2",
+    "metaDescription": "Explore Grammar, Vocabulary, Listening, Reading, Writing, Speaking, Learning English through Songs, and Tests & Exams from A0 to B2.",
+    "badge": "CEFR Levels A0 – B2 • Open & Personalized",
+    "heroTitle": "Master English across all core skills with AI guidance.",
+    "heroSubtitle": "Start learning immediately with open Grammar, Vocabulary, Listening, Reading, Writing, Speaking, Songs, and Exams—or sign in to unlock your personalized My Learning Space.",
+    "startLearning": "Start Learning",
+    "takePlacementTest": "Take Placement Test",
+    "coreTracksHeading": "Core Learning Tracks",
+    "coreTracksSubtitle": "Six structured skill tracks from beginner (A0) to upper-intermediate (B2).",
+    "featuredHeading": "Songs & Comprehensive Exams",
+    "featuredSubtitle": "Combine real-world music immersion with level-wide assessment hubs.",
+    "explorePrefix": "Explore"
+  },
+  "Sections": {
+    "grammar": {
+      "title": "Grammar",
+      "shortDescription": "Structured rules, examples, common mistakes, and interactive topic quizzes.",
+      "seoDescription": "Master English grammar from A0 to B2 with explanations, comparison tables, and interactive topic quizzes.",
+      "highlights": [
+        "Tenses & parts of speech",
+        "Common mistakes",
+        "Interactive topic quizzes"
+      ]
+    },
+    "vocabulary": {
+      "title": "Vocabulary",
+      "shortDescription": "Thematic word lists, pronunciation audio, flashcards, and unfamiliar word tracking.",
+      "seoDescription": "Build English vocabulary from A0 to B2 with thematic word packs, pronunciation audio, flashcards, and spaced review.",
+      "highlights": [
+        "Thematic word packs",
+        "Audio pronunciation",
+        "Flashcards & word matching"
+      ]
+    },
+    "listening": {
+      "title": "Listening",
+      "shortDescription": "Level-graded audio lessons with interactive transcripts and comprehension tasks.",
+      "seoDescription": "Improve English listening comprehension across A1 to B2 with graded audio tracks, transcripts, and vocabulary breakdowns.",
+      "highlights": [
+        "Graded audio lessons",
+        "Transcript toggle",
+        "Grammar & vocab breakdown"
+      ]
+    },
+    "reading": {
+      "title": "Reading",
+      "shortDescription": "Adapted articles and stories with synchronized read-along audio and instant word lookup.",
+      "seoDescription": "Practice English reading from A1 to B2 with level-adapted texts, read-along audio sync, and comprehension checks.",
+      "highlights": [
+        "Read-along audio sync",
+        "Instant word lookup",
+        "Comprehension questions"
+      ]
+    },
+    "writing": {
+      "title": "Writing",
+      "shortDescription": "Guided sentence building, emails, and essays with AI-powered grammar and style feedback.",
+      "seoDescription": "Develop English writing skills from A1 to B2 with structured prompts and AI-assisted grammar, coherence, and vocabulary feedback.",
+      "highlights": [
+        "Guided prompts (A1–B2)",
+        "AI grammar & style review",
+        "Score & rewrite tips"
+      ]
+    },
+    "speaking": {
+      "title": "Speaking",
+      "shortDescription": "Pronunciation practice, read-aloud exercises, and real-time AI conversation dialogues.",
+      "seoDescription": "Practice English speaking from A1 to B2 with pronunciation feedback, read-aloud tasks, and interactive AI dialogues.",
+      "highlights": [
+        "Pronunciation feedback",
+        "Role-play dialogues",
+        "Fluency & clarity tips"
+      ]
+    },
+    "songs": {
+      "title": "Learning English through Songs",
+      "shortDescription": "Synchronized lyrics, idiom breakdowns, and multi-difficulty gap-fill listening tasks.",
+      "seoDescription": "Learn English through songs with line-synced lyrics, grammar and idiom explanations, and interactive gap-fill exercises.",
+      "highlights": [
+        "Synced lyrics & audio",
+        "10% / 25% / 45% gap-fill modes",
+        "Idiom & grammar notes"
+      ]
+    },
+    "exams": {
+      "title": "Tests & Exams",
+      "shortDescription": "Comprehensive level exams, placement tests, and detailed post-exam performance summaries.",
+      "seoDescription": "Evaluate your English level from A0 to B2 with comprehensive grammar, vocabulary, and multi-skill exams.",
+      "highlights": [
+        "A0–B2 level placement",
+        "Comprehensive grammar exams",
+        "Score & mistake review"
+      ]
+    }
+  },
+  "Auth": {
+    "restoringSession": "Restoring session...",
+    "notSignedIn": "Not signed in",
+    "notSignedInDesc": "Sign in or create an account to start tracking your English learning progress.",
+    "authenticatedSession": "Authenticated Session",
+    "role": "Role",
+    "testMe": "Test /auth/me",
+    "refreshToken": "Refresh Token",
+    "refreshSuccess": "Access token refreshed via HttpOnly cookie.",
+    "refreshFailed": "Refresh failed — please sign in.",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in with your email and password to continue.",
+    "noAccount": "Don't have an account?",
+    "createOne": "Create one",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "forgotPasswordLink": "Forgot password?",
+    "signingIn": "Signing in...",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Start your personalized English learning journey.",
+    "hasAccount": "Already have an account?",
+    "confirmPasswordLabel": "Confirm password",
+    "creatingAccount": "Creating account...",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email address and we will send you a password reset link.",
+    "rememberedPassword": "Remembered your password?",
+    "backToSignIn": "Back to sign in",
+    "sendingLink": "Sending link...",
+    "sendResetLink": "Send reset link",
+    "resetTitle": "Set a new password",
+    "resetSubtitle": "Enter your reset token and choose a new password.",
+    "resetTokenLabel": "Reset token",
+    "newPasswordLabel": "New password",
+    "confirmNewPasswordLabel": "Confirm new password",
+    "updatingPassword": "Updating password...",
+    "resetPasswordAction": "Reset password"
+  },
+  "LearningSpace": {
+    "title": "My Learning Space",
+    "loading": "Loading your learning space...",
+    "signInPrompt": "Sign in or create an account to access your personalized daily plan, progress tracking, and mistake analysis.",
+    "signedInAs": "Signed in as",
+    "learningPathTitle": "Learning Path",
+    "learningPathDesc": "Completed lessons, topic quizzes, submitted answers, and study statistics.",
+    "progressTitle": "User Progress",
+    "progressDesc": "Mastered skills, CEFR milestones, and areas needing extra practice.",
+    "mistakeTitle": "Mistake Analysis & Review",
+    "mistakeDesc": "Categorized error log with AI-assisted explanations and spaced review.",
+    "profileTitle": "Profile & Preferences",
+    "profileDesc": "Interface language, current & target CEFR levels, and topic interests."
+  }
+}

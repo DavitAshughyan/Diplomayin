@@ -1,10 +1,25 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 
 import { SectionIcon } from "@/components/layout/SectionIcon";
+import { Link } from "@/i18n/navigation";
 import type { LearningSection } from "@/lib/sections";
 
-export function SectionCard({ section }: { section: LearningSection }) {
+export async function SectionCard({
+  section,
+  locale,
+}: {
+  section: LearningSection;
+  locale: string;
+}) {
+  const tHome = await getTranslations({ locale, namespace: "Home" });
+  const tNav = await getTranslations({ locale, namespace: "Nav" });
+  const tSections = await getTranslations({ locale, namespace: "Sections" });
+
+  const title = tSections(`${section.slug}.title`);
+  const shortDescription = tSections(`${section.slug}.shortDescription`);
+  const highlights = tSections.raw(`${section.slug}.highlights`) as string[];
+
   return (
     <Link
       href={section.href}
@@ -22,15 +37,15 @@ export function SectionCard({ section }: { section: LearningSection }) {
 
         <div className="space-y-1.5">
           <h3 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            {section.title}
+            {title}
           </h3>
           <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {section.shortDescription}
+            {shortDescription}
           </p>
         </div>
 
         <ul className="space-y-1.5 pt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          {section.highlights.map((item) => (
+          {highlights.map((item) => (
             <li key={item} className="flex items-center gap-2">
               <span className="size-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" />
               <span>{item}</span>
@@ -40,7 +55,9 @@ export function SectionCard({ section }: { section: LearningSection }) {
       </div>
 
       <div className="mt-6 flex items-center gap-1.5 text-sm font-medium text-zinc-900 transition-transform group-hover:translate-x-0.5 dark:text-zinc-100">
-        <span>Explore {section.navLabel}</span>
+        <span>
+          {tHome("explorePrefix")} {tNav(section.slug)}
+        </span>
         <ArrowRight className="size-4" aria-hidden="true" />
       </div>
     </Link>

@@ -1,17 +1,19 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
+import { Link, useRouter } from "@/i18n/navigation";
 import { ApiError, useAuth } from "@/lib/auth-context";
 
 export function RegisterForm() {
   const router = useRouter();
   const { register } = useAuth();
+  const tAuth = useTranslations("Auth");
+  const tCommon = useTranslations("Common");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,16 +53,16 @@ export function RegisterForm() {
 
   return (
     <AuthFormCard
-      title="Create an account"
-      subtitle="Start your personalized English learning journey."
+      title={tAuth("registerTitle")}
+      subtitle={tAuth("registerSubtitle")}
       footer={
         <span>
-          Already have an account?{" "}
+          {tAuth("hasAccount")}{" "}
           <Link
             href="/login"
             className="font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-zinc-50"
           >
-            Sign in
+            {tCommon("signIn")}
           </Link>
         </span>
       }
