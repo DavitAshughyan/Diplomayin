@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://diplomayin.local/schemas/lesson.schema.json",
+  "title": "A0-B2 Lesson JSON Schema (R2 Storage)",
+  "description": "Կառուցվածքային դասի JSON սխեման, որը պահվում է Cloudflare R2-ում և ցուցադրվում է UI-ում",
+  "type": "object",
+  "required": ["number", "level", "track", "title", "blocks"],
+  "properties": {
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Դասի հերթական համարը"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["A0", "A1", "A2", "B1", "B2"],
+      "description": "Լեզվի մակարդակը"
+    },
+    "track": {
+      "type": "string",
+      "enum": ["grammar", "vocabulary", "listening", "reading", "writing", "speaking", "songs", "exams"],
+      "description": "Ուսումնական բաժինը"
+    },
+    "title": {
+      "type": "string",
+      "description": "Դասի հիմնական վերնագիրը"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Լրացուցիչ ենթավերնագիր (ոչ պարտադիր)"
+    },
+    "audio": {
+      "type": "array",
+      "description": "Դասին կից աուդիո նյութեր",
+      "items": {
+        "type": "object",
+        "required": ["label", "r2_key"],
+        "properties": {
+          "label": { "type": "string" },
+          "r2_key": { "type": "string" }
+        }
+      }
+    },
+    "alphabet_audio": {
+      "type": "array",
+      "description": "Այբուբենի A-Z տառերի արտասանության աուդիոներ",
+      "items": {
+        "type": "object",
+        "required": ["letter", "r2_key"],
+        "properties": {
+          "letter": { "type": "string", "minLength": 1, "maxLength": 1 },
+          "r2_key": { "type": "string" }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "description": "Դասի բովանդակության կառուցվածքային բլոկները",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["type", "text"],
+            "properties": {
+              "type": { "const": "heading" },
+              "level": { "type": "integer", "enum": [1, 2, 3], "default": 2 },
+              "text": { "type": "string" },
+              "style": { "$ref": "#/$defs/blockStyle" }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "text"],
+            "properties": {
+              "type": { "const": "paragraph" },
+              "text": { "type": "string" },
+              "style": { "$ref": "#/$defs/blockStyle" }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "ordered", "items"],
+            "properties": {
+              "type": { "const": "list" },
+              "ordered": { "type": "boolean" },
+              "items": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "style": { "$ref": "#/$defs/blockStyle" }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "variant", "text"],
+            "properties": {
+              "type": { "const": "callout" },
+              "variant": { "type": "string", "enum": ["example", "note", "tip", "warning"] },
+              "title": { "type": "string" },
+              "text": { "type": "string" },
+              "style": { "$ref": "#/$defs/blockStyle" }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "rows"],
+            "properties": {
+              "type": { "const": "table" },
+              "caption": { "type": "string" },
+              "headers": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "style": { "$ref": "#/$defs/blockStyle" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "blockStyle": {
+      "type": "object",
+      "description": "Բլոկի վիզուալ ձևավորման պարամետրեր (ֆոն, տառաչափ, գույն, հավասարեցում)",
+      "properties": {
+        "fontSize": {
+          "type": "string",
+          "enum": ["xs", "sm", "base", "lg", "xl", "2xl"]
+        },
+        "fontWeight": {
+          "type": "string",
+          "enum": ["normal", "medium", "semibold", "bold"]
+        },
+        "background": {
+          "type": "string",
+          "description": "Օրինակ՝ 'muted', 'emerald-soft', 'amber-soft', կամ hex (#f8fafc)"
+        },
+        "textColor": {
+          "type": "string",
+          "description": "Օրինակ՝ 'default', 'muted', կամ hex (#0f172a)"
+        },
+        "align": {
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        }
+      }
+    }
+  }
+}

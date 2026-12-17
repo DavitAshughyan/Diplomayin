@@ -159,7 +159,8 @@
       "text": "a potato /pəˈteɪtəʊ/ – potatoes /pəˈteɪtəʊz/ – կարտոֆիլներ"
     },
     {
-      "type": "paragraph",
+      "type": "callout",
+      "variant": "note",
       "text": "Նշում․ Ոչ բոլոր -o-ով ավարտվող գոյականներն են ստանում -es. որոշ բառեր հոգնակիում ստանում են միայն -s (օրինակ՝ photo – photos)։ Սակայն եթե խոսքը գնում է բայերի մասին, Present Simple ժամանակաձևի 3 դեմքի եզակի թվի բայերի դեպքում -o-ից հետո միշտ գալիս է -es(օրինակ՝ to go – he goes):"
     },
     {
@@ -192,46 +193,47 @@
     },
     {
       "type": "paragraph",
-      "text": "a man /mæn/ – մարդ, տղամարդ\nmen /men/–  մարդիկ, տղամարդիկ"
+      "text": "a man /mæn/ – մարդ, տղամարդ men /men/– մարդիկ, տղամարդիկ"
     },
     {
       "type": "paragraph",
-      "text": "a woman /'wʊmǝn/ – կին\nwomen /'wɪmɪn/ – կանայք"
+      "text": "a woman /'wʊmǝn/ – կին women /'wɪmɪn/ – կանայք"
     },
     {
       "type": "paragraph",
-      "text": "a child /ʧaɪld/ – երեխա\nchildren /'ʧɪldrǝn/ – երեխաներ"
+      "text": "a child /ʧaɪld/ – երեխա children /'ʧɪldrǝn/ – երեխաներ"
     },
     {
       "type": "paragraph",
-      "text": "a foot /fʊt/ – ոտք(ոտնաթաթ)\nfeet /fiːt/ – ոտքեր"
+      "text": "a foot /fʊt/ – ոտք(ոտնաթաթ) feet /fiːt/ – ոտքեր"
     },
     {
       "type": "paragraph",
-      "text": "a tooth /tuːθ/ – ատամ\nteeth /tiːθ/ – ատմներ"
+      "text": "a tooth /tuːθ/ – ատամ teeth /tiːθ/ – ատմներ"
     },
     {
       "type": "paragraph",
-      "text": "a goose /guːs/ – սագ\ngeese /giːs/ – սագեր"
+      "text": "a goose /guːs/ – սագ geese /giːs/ – սագեր"
     },
     {
       "type": "paragraph",
-      "text": "a mouse /maʊs/ – մուկ\nmice /maɪs/ – մկներ"
+      "text": "a mouse /maʊs/ – մուկ mice /maɪs/ – մկներ"
     },
     {
       "type": "paragraph",
-      "text": "a fish /fɪʃ/ – ձուկ\nfish /fɪʃ/ – ձկներ"
+      "text": "a fish /fɪʃ/ – ձուկ fish /fɪʃ/ – ձկներ"
     },
     {
       "type": "paragraph",
-      "text": "a sheep /ʃiːp/ – ոչխար\nsheep /ʃiːp/ – ոչխարներ"
+      "text": "a sheep /ʃiːp/ – ոչխար sheep /ʃiːp/ – ոչխարներ"
     },
     {
       "type": "paragraph",
       "text": "Սրանք բոլոր բացառությունները չեն, բայց սկսնակների համար լրիվ բավարար է։"
     },
     {
-      "type": "paragraph",
+      "type": "callout",
+      "variant": "note",
       "text": "Նշում․ Եթե խոսքը ձկների մասին է(ընդհանրապես), ապա fish բառը հոգնակի թվում մնում է անփոփոխ։ Բայց կարող է նաև օգտագործվել fishes բառը, եթե խոսքը գնում է ձկների տարբեր տեսակների մասին։"
     },
     {

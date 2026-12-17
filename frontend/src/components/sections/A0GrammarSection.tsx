@@ -15,7 +15,9 @@ interface AlphabetAudioItem {
 type LessonBlock =
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "table"; rows: string[][] };
+  | { type: "list"; ordered: boolean; items: string[] }
+  | { type: "callout"; variant: "example" | "note"; text: string }
+  | { type: "table"; headers?: string[]; rows: string[][] };
 
 interface GrammarLesson {
   number: number;
@@ -160,15 +162,56 @@ export function A0GrammarSection() {
               </p>
             );
           }
+          if (block.type === "list") {
+            const ListTag = block.ordered ? "ol" : "ul";
+            return (
+              <ListTag
+                key={idx}
+                className={`space-y-1.5 pl-6 ${block.ordered ? "list-decimal" : "list-disc"}`}
+              >
+                {block.items.map((item, iIdx) => (
+                  <li key={iIdx} className="leading-relaxed text-foreground/90">
+                    {item}
+                  </li>
+                ))}
+              </ListTag>
+            );
+          }
+          if (block.type === "callout") {
+            const isExample = block.variant === "example";
+            return (
+              <div
+                key={idx}
+                className={`rounded-md border-l-4 p-3.5 text-sm leading-relaxed ${
+                  isExample
+                    ? "border-emerald-500 bg-emerald-500/10 text-foreground"
+                    : "border-amber-500 bg-amber-500/10 text-foreground"
+                }`}
+              >
+                {block.text}
+              </div>
+            );
+          }
           if (block.type === "table") {
             return (
-              <div key={idx} className="overflow-x-auto">
-                <table className="w-full border-collapse border text-sm">
+              <div key={idx} className="overflow-x-auto rounded-md border">
+                <table className="w-full border-collapse text-sm">
+                  {block.headers && block.headers.length > 0 && (
+                    <thead className="bg-muted/60">
+                      <tr>
+                        {block.headers.map((header, hIdx) => (
+                          <th key={hIdx} className="border-b px-3 py-2 text-left font-semibold">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                  )}
                   <tbody>
                     {block.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className={rIdx === 0 ? "bg-muted/50 font-medium" : ""}>
+                      <tr key={rIdx} className="odd:bg-background even:bg-muted/20">
                         {row.map((cell, cIdx) => (
-                          <td key={cIdx} className="border px-3 py-2">
+                          <td key={cIdx} className="border-t px-3 py-2">
                             {cell}
                           </td>
                         ))}

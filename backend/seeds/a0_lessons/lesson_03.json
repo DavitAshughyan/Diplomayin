@@ -19,15 +19,17 @@
       "text": "Փակ վանկը բաց վանկից տարբերվում է նրանով, որ ձայնավորը դրանում փակ է բաղաձայնով:"
     },
     {
-      "type": "paragraph",
+      "type": "callout",
+      "variant": "example",
       "text": "Օրինակ՝ map – a-ն փակված է p տառով;"
     },
     {
       "type": "paragraph",
-      "text": "rabbit (rab|bit) - a-ն փակված է b տառով (համեմատենք hotel - ի հետ (ho|tel) - այստեղ t-ն չի փակում o-ն);\nkitten (kit|ten) - t-ն փակում է i-ը;\nplastic (plas|tic) - այստեղ մեզ համար կարևոր է շեշտված plas վանկը, նրա մեջ s-ը փակում է a-ն, թեև մնացած բոլոր վանկերը նրանում ևս փակ են."
+      "text": "rabbit (rab|bit) - a-ն փակված է b տառով (համեմատենք hotel - ի հետ (ho|tel) - այստեղ t-ն չի փակում o-ն); kitten (kit|ten) - t-ն փակում է i-ը; plastic (plas|tic) - այստեղ մեզ համար կարևոր է շեշտված plas վանկը, նրա մեջ s-ը փակում է a-ն, թեև մնացած բոլոր վանկերը նրանում ևս փակ են."
     },
     {
-      "type": "paragraph",
+      "type": "callout",
+      "variant": "note",
       "text": "Կանոններ․"
     },
     {
@@ -40,15 +42,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/ei/ \t\t\t\t\t\t\t\t/æ/"
+      "text": "/ei/ /æ/"
     },
     {
       "type": "paragraph",
-      "text": "same /seɪm/, name /neɪm/, game /ɡeɪm/,                                      map /mæp/, man/mæn/, sad /sæd/,"
+      "text": "same /seɪm/, name /neɪm/, game /ɡeɪm/, map /mæp/, man/mæn/, sad /sæd/,"
     },
     {
       "type": "paragraph",
-      "text": "basic /ˈbeɪsɪk/, April /ˈeɪprəl/                                                    understand /ˌʌndəˈstænd/, family /ˈfæməli/"
+      "text": "basic /ˈbeɪsɪk/, April /ˈeɪprəl/ understand /ˌʌndəˈstænd/, family /ˈfæməli/"
     },
     {
       "type": "paragraph",
@@ -60,15 +62,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/i:/     \t\t\t\t\t\t\t\t/е/"
+      "text": "/i:/ /е/"
     },
     {
       "type": "paragraph",
-      "text": "me /miː/, we /wiː/, these /ðiːz/,          \t\t\t\tmen /men/, ten /ten/, set /set/,"
+      "text": "me /miː/, we /wiː/, these /ðiːz/, men /men/, ten /ten/, set /set/,"
     },
     {
       "type": "paragraph",
-      "text": "secret /ˈsiːkrət/, complete /kəmˈpliːt/             \t\t         bed /bed/, neck /nek/, better /ˈbetə/,"
+      "text": "secret /ˈsiːkrət/, complete /kəmˈpliːt/ bed /bed/, neck /nek/, better /ˈbetə/,"
     },
     {
       "type": "paragraph",
@@ -80,15 +82,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/aɪ/                  \t\t\t \t\t\t\t/ɪ/"
+      "text": "/aɪ/ /ɪ/"
     },
     {
       "type": "paragraph",
-      "text": "time /taɪm/, line /laɪn/, ice /aɪs/,                                 \t\tit /ɪt/, sit /sɪt/, pin /pɪn/,"
+      "text": "time /taɪm/, line /laɪn/, ice /aɪs/, it /ɪt/, sit /sɪt/, pin /pɪn/,"
     },
     {
       "type": "paragraph",
-      "text": "kind /kaɪnd/, tiger /ˈtaɪɡə/               \t\t \t\tlittle /ˈlɪtl/, dinner /ˈdɪnə/"
+      "text": "kind /kaɪnd/, tiger /ˈtaɪɡə/ little /ˈlɪtl/, dinner /ˈdɪnə/"
     },
     {
       "type": "paragraph",
@@ -100,15 +102,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/oʊ/           \t\t\t\t\t\t\t/ɔ/"
+      "text": "/oʊ/ /ɔ/"
     },
     {
       "type": "paragraph",
-      "text": "so /səʊ/, only /ˈəʊnli/, open /ˈəʊpən/,                        \t\tbox /bɔks/, stop /stɔp/, hot /hɔt/,"
+      "text": "so /səʊ/, only /ˈəʊnli/, open /ˈəʊpən/, box /bɔks/, stop /stɔp/, hot /hɔt/,"
     },
     {
       "type": "paragraph",
-      "text": "note /nəʊt/, hotel /həʊˈtel/                                     \t\t      rock /rɔk/, topic /ˈtɔpɪk/"
+      "text": "note /nəʊt/, hotel /həʊˈtel/ rock /rɔk/, topic /ˈtɔpɪk/"
     },
     {
       "type": "paragraph",
@@ -120,15 +122,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/ju:/                   \t\t\t\t\t\t\t/ʌ/"
+      "text": "/ju:/ /ʌ/"
     },
     {
       "type": "paragraph",
-      "text": "unit /ˈjuːnɪt/, student /ˈstjuːdənt/,                   \t\t\t\tcup /kʌp/, bus /bʌs/,"
+      "text": "unit /ˈjuːnɪt/, student /ˈstjuːdənt/, cup /kʌp/, bus /bʌs/,"
     },
     {
       "type": "paragraph",
-      "text": "human /ˈhjuːmən/, music /ˈmjuːzɪk/\t\t\t\t     funny /ˈfʌni/, country /ˈkʌntri/"
+      "text": "human /ˈhjuːmən/, music /ˈmjuːzɪk/ funny /ˈfʌni/, country /ˈkʌntri/"
     },
     {
       "type": "paragraph",
@@ -140,15 +142,15 @@
     },
     {
       "type": "paragraph",
-      "text": "/aɪ/               \t\t\t\t\t\t\t/ɪ/"
+      "text": "/aɪ/ /ɪ/"
     },
     {
       "type": "paragraph",
-      "text": "by /baɪ/, try /traɪ/, shy /ʃaɪ/,                       \t               myth /mɪθ/, symbol /ˈsɪmbəl/, typical /ˈtɪpɪkəl/,"
+      "text": "by /baɪ/, try /traɪ/, shy /ʃaɪ/, myth /mɪθ/, symbol /ˈsɪmbəl/, typical /ˈtɪpɪkəl/,"
     },
     {
       "type": "paragraph",
-      "text": "style /staɪl/, reply /rɪˈplaɪ/                              \t\t\tmystery /ˈmɪstri/, crystal /ˈkrɪstəl/"
+      "text": "style /staɪl/, reply /rɪˈplaɪ/ mystery /ˈmɪstri/, crystal /ˈkrɪstəl/"
     },
     {
       "type": "paragraph",
@@ -200,7 +202,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Այս թեմայի վերաբերյալ մնացել է ևս մեկ կանոն. Տառ - տառադարձում - օրինակներ:  Խոսքը գնում է շեշտման տակ գտնվող վանկերի մասին: Ոչ շեշտված վանկերում այս կանոնը նույնպես գործում է, բայց ոչ միշտ։"
+      "text": "Այս թեմայի վերաբերյալ մնացել է ևս մեկ կանոն. Տառ - տառադարձում - օրինակներ: Խոսքը գնում է շեշտման տակ գտնվող վանկերի մասին: Ոչ շեշտված վանկերում այս կանոնը նույնպես գործում է, բայց ոչ միշտ։"
     },
     {
       "type": "paragraph",
@@ -212,7 +214,7 @@
     },
     {
       "type": "paragraph",
-      "text": "E — /ɪə/ —  here /hɪə/, serious /ˈsɪəriəs/, period /ˈpɪəriəd/, experience /ɪkˈspɪəriəns/"
+      "text": "E — /ɪə/ — here /hɪə/, serious /ˈsɪəriəs/, period /ˈpɪəriəd/, experience /ɪkˈspɪəriəns/"
     },
     {
       "type": "paragraph",
@@ -240,35 +242,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Տառեր  \t\t\t\t\tՎանկերի տեսակներ"
+      "text": "Տառեր Վանկերի տեսակներ"
     },
     {
       "type": "paragraph",
-      "text": "I      \t\t\tII     \t\t\tIII    \t\t\t IV"
+      "text": "I II III IV"
     },
     {
       "type": "paragraph",
-      "text": "A a           /eɪ/       name                     /æ/      map                     /ɑ:/       farm                      /eə/        care"
+      "text": "A a /eɪ/ name /æ/ map /ɑ:/ farm /eə/ care"
     },
     {
       "type": "paragraph",
-      "text": "E e           /i:/          me                        /e/         ten                     /ɜ:/        term                     /ɪə/        serious"
+      "text": "E e /i:/ me /e/ ten /ɜ:/ term /ɪə/ serious"
     },
     {
       "type": "paragraph",
-      "text": "I i             /aɪ/        time                      /ɪ/          sit                      /ɜ:/         bird                      /aɪə/        hire"
+      "text": "I i /aɪ/ time /ɪ/ sit /ɜ:/ bird /aɪə/ hire"
     },
     {
       "type": "paragraph",
-      "text": "Y y                           try                                    myth                                   myrtle                                    lyre"
+      "text": "Y y try myth myrtle lyre"
     },
     {
       "type": "paragraph",
-      "text": "O o        /əʊ/          so                        /ɒ/        box                      /ɔ:/        floor                     /ɔ:/         store"
+      "text": "O o /əʊ/ so /ɒ/ box /ɔ:/ floor /ɔ:/ store"
     },
     {
       "type": "paragraph",
-      "text": "U u        /ju:/         unit                      /ʌ/        cup                      /ɜ:/         turn                     /juə/         lure"
+      "text": "U u /ju:/ unit /ʌ/ cup /ɜ:/ turn /juə/ lure"
     }
   ]
 }

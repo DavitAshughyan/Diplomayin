@@ -1,6 +1,6 @@
 """
-Convert D:\Angleren A0\Qerakanutyun\1..10\*.docx files into structured JSON files
-ready for Cloudflare R2 Storage and direct UI rendering.
+Convert D:\Angleren A0\Qerakanutyun\1..10\*.docx files into rich structured JSON files
+(headings, lists, callouts, tables with headers, paragraphs) ready for R2 Storage and UI.
 
 Usage (from backend/):
     .\venv\Scripts\python.exe -m seeds.convert_a0_docx_to_json
@@ -34,6 +34,9 @@ LESSON_TITLES = {
     10: "to be բայ",
 }
 
+ORDERED_LIST_RE = re.compile(r"^\d+[․.)]\s*(.+)$")
+BULLET_LIST_RE = re.compile(r"^[•\-–*]\s+(.+)$")
+
 
 def iter_block_items(doc: Document):
     """Yield paragraphs and tables in document order."""
@@ -48,30 +51,72 @@ def iter_block_items(doc: Document):
 def parse_docx(docx_path: Path) -> list[dict]:
     doc = Document(str(docx_path))
     blocks: list[dict] = []
+    pending_list: dict | None = None
+
+    def flush_list():
+        nonlocal pending_list
+        if pending_list is not None:
+            blocks.append(pending_list)
+            pending_list = None
 
     for item in iter_block_items(doc):
         if isinstance(item, Paragraph):
-            text = item.text.strip()
+            text = re.sub(r"\s+", " ", item.text.strip())
             if not text:
                 continue
+
             style_name = (item.style.name or "").lower() if item.style else ""
             is_heading = "heading" in style_name or "title" in style_name
-            blocks.append({
-                "type": "heading" if is_heading else "paragraph",
-                "text": text,
-            })
+
+            ordered_match = ORDERED_LIST_RE.match(text)
+            bullet_match = BULLET_LIST_RE.match(text)
+
+            if ordered_match:
+                item_text = ordered_match.group(1).strip()
+                if pending_list and pending_list["ordered"] is True:
+                    pending_list["items"].append(item_text)
+                else:
+                    flush_list()
+                    pending_list = {"type": "list", "ordered": True, "items": [item_text]}
+                continue
+
+            if bullet_match:
+                item_text = bullet_match.group(1).strip()
+                if pending_list and pending_list["ordered"] is False:
+                    pending_list["items"].append(item_text)
+                else:
+                    flush_list()
+                    pending_list = {"type": "list", "ordered": False, "items": [item_text]}
+                continue
+
+            flush_list()
+
+            if is_heading:
+                blocks.append({"type": "heading", "text": text})
+            elif text.startswith(("Օրինակ՝", "Օրինակ:", "Example:")):
+                blocks.append({"type": "callout", "variant": "example", "text": text})
+            elif text.startswith(("Ուշադրություն", "Նշում", "Կանոն", "Փակագծերում")):
+                blocks.append({"type": "callout", "variant": "note", "text": text})
+            else:
+                blocks.append({"type": "paragraph", "text": text})
+
         elif isinstance(item, Table):
+            flush_list()
             rows: list[list[str]] = []
             for row in item.rows:
                 cells = [re.sub(r"\s+", " ", cell.text.strip()) for cell in row.cells]
                 if any(cells):
                     rows.append(cells)
             if rows:
+                headers = rows[0] if len(rows) > 1 else []
+                body_rows = rows[1:] if len(rows) > 1 else rows
                 blocks.append({
                     "type": "table",
-                    "rows": rows,
+                    "headers": headers,
+                    "rows": body_rows,
                 })
 
+    flush_list()
     return blocks
 
 
@@ -136,7 +181,7 @@ def convert_all() -> None:
     (OUTPUT_DIR / "index.json").write_text(
         json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"\nGenerated {len(index)} lesson JSON files in {OUTPUT_DIR}")
+    print(f"\nGenerated {len(index)} structured lesson JSON files in {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":
