@@ -1,0 +1,274 @@
+{
+  "number": 3,
+  "level": "A0",
+  "track": "grammar",
+  "title": "Կարդալու օրենքներ։ Բաց ու փակ վանկեր, ձայնավորների շեշտադրում",
+  "source_file": "3․ Կարդալու օրենքներ։ Բաց ու փակ վանկեր, ձայնավորների շեշտադրում.docx",
+  "r2_json_key": "a0/Qerakanutyun/lessons/lesson_03.json",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Չնայած նրան, որ անգլերենը շատ բառեր ունի, որոնք չեն ընթերցվում ըստ կանոնների, այնուամենայնիվ կան կանոններ, որոնք առաջին հերթին պետք է սովորել: Սկսենք ձայնավորներից: Նախ պետք է պարզել, թե որոնք են բաց և փակ վանկերը:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ինչ է բաց վանկը? Դա վանկ է, որն ավարտվում է ձայնավորով, օրինակ ՝ me (Ես), she (նա), hi (բարև), so (այդպես) - միավանկ բառեր են (որոնցում կա մեկ ձայնավոր ձայն): Բայց, օրինակ, tomato /tə'mɑːtəʊ/ (լոլիկ) բառը, այստեղ 3 վանկ է: to|ma|to, և շեշտման տակ ma վանկն է, այնպես որ a-ը նրա մեջ կարդացվում է, ինչպես այբուբենում /eɪ/: Բացի այդ, վանկը կարող է բաղկացած լինել մեկ տառից, օրինակ ՝ even /'iːvən/ (նույնիսկ) - 2 վանկ ՝ e|ven, առաջին վանկը հավասար է մեկ e տառի: Հատուկ դեպք են հանդիսանում name, game, time, note - ի նման բառերը - ընդհանուր նրանք ունեն այն, որ առաջին ձայնավորը կարդացվում է ինչպես այբուբենում, իսկ երկրորդը ընդհանրապես չի կարդացվում. /neɪm/, /ɡeɪm/, /taɪm/, /nəʊt/ - այս օրինակներում կա մեկ վանկ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Փակ վանկը բաց վանկից տարբերվում է նրանով, որ ձայնավորը դրանում փակ է բաղաձայնով:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Օրինակ՝ map – a-ն փակված է p տառով;"
+    },
+    {
+      "type": "paragraph",
+      "text": "rabbit (rab|bit) - a-ն փակված է b տառով (համեմատենք hotel - ի հետ (ho|tel) - այստեղ t-ն չի փակում o-ն);\nkitten (kit|ten) - t-ն փակում է i-ը;\nplastic (plas|tic) - այստեղ մեզ համար կարևոր է շեշտված plas վանկը, նրա մեջ s-ը փակում է a-ն, թեև մնացած բոլոր վանկերը նրանում ևս փակ են."
+    },
+    {
+      "type": "paragraph",
+      "text": "Կանոններ․"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկի մեջ A ձայնավորը կարդացվում է որպես /ei/, փակ շեշտված վանկի մեջ ՝ որպես /æ/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "A"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ei/ \t\t\t\t\t\t\t\t/æ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "same /seɪm/, name /neɪm/, game /ɡeɪm/,                                      map /mæp/, man/mæn/, sad /sæd/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "basic /ˈbeɪsɪk/, April /ˈeɪprəl/                                                    understand /ˌʌndəˈstænd/, family /ˈfæməli/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկում E ձայնավորը կարդացվում է որպես /i:/, փակ շեշտված վանկում ՝ որպես /e/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "E"
+    },
+    {
+      "type": "paragraph",
+      "text": "/i:/     \t\t\t\t\t\t\t\t/е/"
+    },
+    {
+      "type": "paragraph",
+      "text": "me /miː/, we /wiː/, these /ðiːz/,          \t\t\t\tmen /men/, ten /ten/, set /set/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "secret /ˈsiːkrət/, complete /kəmˈpliːt/             \t\t         bed /bed/, neck /nek/, better /ˈbetə/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկում I ձայնավորը կարդացվում է որպես /aɪ/, փակ շեշտված վանկում ՝ որպես /ɪ/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "I"
+    },
+    {
+      "type": "paragraph",
+      "text": "/aɪ/                  \t\t\t \t\t\t\t/ɪ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "time /taɪm/, line /laɪn/, ice /aɪs/,                                 \t\tit /ɪt/, sit /sɪt/, pin /pɪn/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "kind /kaɪnd/, tiger /ˈtaɪɡə/               \t\t \t\tlittle /ˈlɪtl/, dinner /ˈdɪnə/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկում O ձայնավորը կարդացվում է որպես /oʊ/, փակ շեշտված վանկում ՝ որպես /ɔ/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "O"
+    },
+    {
+      "type": "paragraph",
+      "text": "/oʊ/           \t\t\t\t\t\t\t/ɔ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "so /səʊ/, only /ˈəʊnli/, open /ˈəʊpən/,                        \t\tbox /bɔks/, stop /stɔp/, hot /hɔt/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "note /nəʊt/, hotel /həʊˈtel/                                     \t\t      rock /rɔk/, topic /ˈtɔpɪk/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկում U ձայնավորը կարդացվում է որպես /ju:/, փակ շեշտված վանկում ՝ որպես /ʌ/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "U"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ju:/                   \t\t\t\t\t\t\t/ʌ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "unit /ˈjuːnɪt/, student /ˈstjuːdənt/,                   \t\t\t\tcup /kʌp/, bus /bʌs/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "human /ˈhjuːmən/, music /ˈmjuːzɪk/\t\t\t\t     funny /ˈfʌni/, country /ˈkʌntri/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բաց շեշտված վանկում Y /waɪ / տառը կարդացվում է որպես /aɪ/, փակ շեշտված վանկում ՝ որպես /ɪ/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Y"
+    },
+    {
+      "type": "paragraph",
+      "text": "/aɪ/               \t\t\t\t\t\t\t/ɪ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "by /baɪ/, try /traɪ/, shy /ʃaɪ/,                       \t               myth /mɪθ/, symbol /ˈsɪmbəl/, typical /ˈtɪpɪkəl/,"
+    },
+    {
+      "type": "paragraph",
+      "text": "style /staɪl/, reply /rɪˈplaɪ/                              \t\t\tmystery /ˈmɪstri/, crystal /ˈkrɪstəl/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Եվս մեկ անգամ նշենք, որ խոսքը շեշտման տակ գտնվող ձայնավորների մասին է։ Չշեշտված ձայնավորներն առավել հաճախ վերածվում են /ǝ/ ձայնի, որը կոչվում է \"շվա\" - schwa /ʃwɑː/ - անգլերենում ամենաշատ արտասանվող ձայնը: Օրինակ ՝ about /əˈbaʊt/, pencil /ˈpensəl/, support /səˈpɔːt/, animal /ˈænɪməl/, banana /bəˈnɑːnə/."
+    },
+    {
+      "type": "paragraph",
+      "text": "Երբեմն չշեշտված ձայնավորը կարող է չարտասանվել: Տառադարձման մեջ, այս դեպքում, այն նշված է փակագծերում:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ar, or, er, ir, ur, yr տառերի տառակապակցություններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ar, or, er, ir, ur, yr տառերի տառակապակցությունները նույնպես կարդացվում են ըստ կանոնների ՝ կախված նրանից դրանք շեշտված վանկի մեջ են, թե անշեշտ: R-ն այս բոլոր դեպքերում կարդացվում է միայն ամերիկյան տարբերակում։ Խորհուրդ է տրվում արտասանել այն բրիտանական տարբերակով, այսինքն ընդհանրապես չարտասանել: Ստորև ներկայացված է բրիտանացիների կողմից:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ar"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ar տառակապակցությունը վանկի մեջ շեշտման տակ կարդացվում է ինչպես /ɑː/: farm /fɑːm/, garden /ˈɡɑːdən/, market /ˈmɑːkɪt/, march /mɑːtʃ/, scarf /skɑːf/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Or"
+    },
+    {
+      "type": "paragraph",
+      "text": "Or տառակապակցությունը շեշտման տակ կարդացվում է ինչպես /ɔː/: order /ˈɔːdə/, floor /flɔː/, storm /stɔːm/, north /nɔːθ/, morning /ˈmɔːnɪŋ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Er, ir, ur, yr"
+    },
+    {
+      "type": "paragraph",
+      "text": "Er, ir, ur, yr տառակապակցությունները շեշտման տակ կարդացվում են ինչպես /ɜː/: term /tɜːm/, first /fɜːst/, turn /tɜːn/, myrtle /'mɜːtl"
+    },
+    {
+      "type": "paragraph",
+      "text": "Չշեշտված վանկում ar, or, er, ir, ur, yr տառակապակցությունները կարդացվում են որպես /ǝ/: Այսպես է ասում կանոնը, և այդպես են գրում բառարաններում: Այնուամենայնիվ, ինչպես ցույց է տալիս պրակտիկան, ar տառակապակցությունը հաճախ արտասանվում է կարճ \"ա\" - ով, այլ ոչ թե /ǝ/ - ով:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Օրինակ ՝ dollar /ˈdɒlə/, doctor /ˈdɒktə/, teacher /ˈtiːtʃə/, mirror /ˈmɪrə/, colour /ˈkʌlə/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Այս թեմայի վերաբերյալ մնացել է ևս մեկ կանոն. Տառ - տառադարձում - օրինակներ:  Խոսքը գնում է շեշտման տակ գտնվող վանկերի մասին: Ոչ շեշտված վանկերում այս կանոնը նույնպես գործում է, բայց ոչ միշտ։"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ձայնավոր + r + ձայնավոր"
+    },
+    {
+      "type": "paragraph",
+      "text": "A — /eə/ — care /keə/, various /ˈveəriəs/, share /ʃeə/, prepare /prɪˈpeə/"
+    },
+    {
+      "type": "paragraph",
+      "text": "E — /ɪə/ —  here /hɪə/, serious /ˈsɪəriəs/, period /ˈpɪəriəd/, experience /ɪkˈspɪəriəns/"
+    },
+    {
+      "type": "paragraph",
+      "text": "I, Y — /aɪə/ — hire /ˈhaɪə/, wire /ˈwaɪə/, admire /ədˈmaɪə/, tyre /'taɪə/"
+    },
+    {
+      "type": "paragraph",
+      "text": "O — /ɔː/ — store /stɔː/, before /bɪˈfɔː/, ignore /ɪɡˈnɔː/, restore /rɪˈstɔː/"
+    },
+    {
+      "type": "paragraph",
+      "text": "U — /juə/ — lure /ljʊə/, manure /məˈnjʊə/, obscure /əbˈskjʊə/, ensure /ɪnˈʃʊə/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Այս օրինակները հիմնականում ավարտվում են \"e\" ձայնավորով, որը չի արտասանվում: Եթե այս ձայնավորի տեղում հանտվում է մեկ այլ ձայնավոր , ներառյալ \"y\"- ը, ապա այն արտասանվում է \"r\"- ի հետ միասին։"
+    },
+    {
+      "type": "paragraph",
+      "text": "Այսպիսով, մենք սովորեցինք անգլերեն լեզվի վանկերի 4 տեսակ ՝ I-բաց, II-փակ, III-ձայնավոր + r, IV-ձայնավոր + r + ձայնավոր:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Վանկերի 4 տեսակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Տառեր  \t\t\t\t\tՎանկերի տեսակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "I      \t\t\tII     \t\t\tIII    \t\t\t IV"
+    },
+    {
+      "type": "paragraph",
+      "text": "A a           /eɪ/       name                     /æ/      map                     /ɑ:/       farm                      /eə/        care"
+    },
+    {
+      "type": "paragraph",
+      "text": "E e           /i:/          me                        /e/         ten                     /ɜ:/        term                     /ɪə/        serious"
+    },
+    {
+      "type": "paragraph",
+      "text": "I i             /aɪ/        time                      /ɪ/          sit                      /ɜ:/         bird                      /aɪə/        hire"
+    },
+    {
+      "type": "paragraph",
+      "text": "Y y                           try                                    myth                                   myrtle                                    lyre"
+    },
+    {
+      "type": "paragraph",
+      "text": "O o        /əʊ/          so                        /ɒ/        box                      /ɔ:/        floor                     /ɔ:/         store"
+    },
+    {
+      "type": "paragraph",
+      "text": "U u        /ju:/         unit                      /ʌ/        cup                      /ɜ:/         turn                     /juə/         lure"
+    }
+  ]
+}

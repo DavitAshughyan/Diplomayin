@@ -1,0 +1,254 @@
+{
+  "number": 8,
+  "level": "A0",
+  "track": "grammar",
+  "title": "Հոգնակի թիվ",
+  "source_file": "8․ Հոգնակի թիվ.docx",
+  "r2_json_key": "a0/Qerakanutyun/lessons/lesson_08.json",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Հոգնակի թվի ձևավորման կանոններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Հոգնակի թիվն արտահայտվում է -(e)s վերջավորությամբ: Այն կազմելու համար անհրաժեշտ է գոյականին ավելացնել -s վերջավորությունը։"
+    },
+    {
+      "type": "paragraph",
+      "text": "a book /bʊk/ – books /bʊks/ – գրքեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "a cat /kæt/ – cats /kæts/ – կատուներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a car /kɑːr/ – cars /kɑːrz/ – մեքենաներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a flower /ˈflaʊər/ – flowers /ˈflaʊərz/ – ծաղիկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Անորոշ հոդ(a մասնիկը գոյականից առաջ) հոգնակի թվում չկա (մանրամասն հոդերի թեման կուսումնասիրենք հետագա դասընթացների ընթացքում):"
+    },
+    {
+      "type": "paragraph",
+      "text": "Խուլ բաղաձայններից հետո -s վերջավորությունը կարդացվում է որպես /s/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a cap /kæp/ – caps /kæps/ – գլխարկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a bat /bæt/ – bats /bæts/ – չղջիկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a desk /desk/ – desks /desks/ – գրասեղաններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a map /mæp/ – maps /mæps/ – քարտեզներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Հնչեղ բաղաձայններից և ձայնավորներից հետո -s վերջավորությունը կարդացվում է որպես /z/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a dog /dɔɡ/ – dogs /dɔɡz/ – շներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a bag /bæɡ/ – bags /bæɡz/ – պայուսակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a pen /pen/ – pens /penz/ – գրիչներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a bed /bed/ – beds /bedz/ – մահճակալներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Եթե գոյականն ավարտվում է ձայնավոր + y-ով, ապա նաև դրվում է -s վերջավորությունը:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a play /pleɪ/ – plays /pleɪz/ – խաղեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "a tray /treɪ/ – trays /treɪz/ – սկուտեղներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a toy /tɔɪ/ – toys /tɔɪz/ – խաղալիքներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a key /kiː/ – keys /kiːz/ – բանալիներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Իսկ եթե գոյականն ավարտվում է բաղաձայն + y-ով, ապա «y»- ը հոգնակի թվում փոխվում է «ies»-ով:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a city /ˈsɪti/ – cities /ˈsɪtiz/ – քաղաքներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a baby /ˈbeɪbi/ – babies /ˈbeɪbiz/ – երեխաներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a story /ˈstɔːri/ – stories /ˈstɔːriz/ – պատմություններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a puppy /ˈpʌpi/ – puppies /ˈpʌpiz/ – շնիկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "«ie» - ը կարդացվում է այնպես, ինչպես «y» - ը կարդացվում է եզակի թվում:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Եթե գոյականն ավարտվում է -s, -z, -ch, -sh և -x բաղաձայններով, ապա -s-ի փոխարեն պետք է օգտագործել -es ավելի գեղեցիկ հնչողության համար։ Ստացվում է լրացուցիչ վանկ /ɪz/-ով:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a bus /bʌs/ – buses /ˈbʌsɪz/ – ավտոբուսներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a watch /wɑːtʃ/ – watches /ˈwɑːtʃɪz/ – ժամացույցներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a brush /brʌʃ/ – brushes /ˈbrʌʃɪz/ – խոզանակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a box /bɑːks/ – boxes /ˈbɑːksɪz/ – արկղեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "Նաև որոշ գոյականների դեպքում, որոնք ավարտվում են -o ձայնավորով, հոգնակի թիվ կազմելու համար ավելացվում է -es վերջավորությունը։"
+    },
+    {
+      "type": "paragraph",
+      "text": "a hero /ˈhɪərəʊ/ – heroes /ˈhɪərəʊz/ – հերոսներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a mosquito /məˈskiːtəʊ/ – mosquitoes /məˈskiːtəʊz/ – մոծակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a volcano /vɒlˈkeɪnəʊ/ – volcanoes /vɒlˈkeɪnəʊz/ – հրաբուխներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a potato /pəˈteɪtəʊ/ – potatoes /pəˈteɪtəʊz/ – կարտոֆիլներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Նշում․ Ոչ բոլոր -o-ով ավարտվող գոյականներն են ստանում -es. որոշ բառեր հոգնակիում ստանում են միայն -s (օրինակ՝ photo – photos)։ Սակայն եթե խոսքը գնում է բայերի մասին, Present Simple ժամանակաձևի 3 դեմքի եզակի թվի բայերի դեպքում -o-ից հետո միշտ գալիս է -es(օրինակ՝ to go – he goes):"
+    },
+    {
+      "type": "paragraph",
+      "text": "Գոյականների մեծ մասը (ոչ բոլորը, օրինակ roof-ը), որոնք ավարտվում են -f-ով (ոչ -ff) կամ -fe-ով, հոգնակի թվում ստանում են -ves վերջավորությունը:"
+    },
+    {
+      "type": "paragraph",
+      "text": "a leaf /liːf/ – leaves /liːvz/ – տերևներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a knife /naɪf/ – knives /naɪvz/ – դանակներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a self /self/ – selves /selvz/ – եսեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "a calf /kɑːf/ – calves /kɑːvz/ – հորթեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "Հոգնակի թվի բացառություններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Այս գոյականները կոչվում են անկանոն գոյականներ (irregular nouns)"
+    },
+    {
+      "type": "paragraph",
+      "text": "a man /mæn/ – մարդ, տղամարդ\nmen /men/–  մարդիկ, տղամարդիկ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a woman /'wʊmǝn/ – կին\nwomen /'wɪmɪn/ – կանայք"
+    },
+    {
+      "type": "paragraph",
+      "text": "a child /ʧaɪld/ – երեխա\nchildren /'ʧɪldrǝn/ – երեխաներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a foot /fʊt/ – ոտք(ոտնաթաթ)\nfeet /fiːt/ – ոտքեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "a tooth /tuːθ/ – ատամ\nteeth /tiːθ/ – ատմներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a goose /guːs/ – սագ\ngeese /giːs/ – սագեր"
+    },
+    {
+      "type": "paragraph",
+      "text": "a mouse /maʊs/ – մուկ\nmice /maɪs/ – մկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a fish /fɪʃ/ – ձուկ\nfish /fɪʃ/ – ձկներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "a sheep /ʃiːp/ – ոչխար\nsheep /ʃiːp/ – ոչխարներ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Սրանք բոլոր բացառությունները չեն, բայց սկսնակների համար լրիվ բավարար է։"
+    },
+    {
+      "type": "paragraph",
+      "text": "Նշում․ Եթե խոսքը ձկների մասին է(ընդհանրապես), ապա fish բառը հոգնակի թվում մնում է անփոփոխ։ Բայց կարող է նաև օգտագործվել fishes բառը, եթե խոսքը գնում է ձկների տարբեր տեսակների մասին։"
+    },
+    {
+      "type": "paragraph",
+      "text": "Քանի որ fish և sheep բառերը մնում են անփոփոխ, բայց նրանք կարող են լինել ինչպես եզակի, այնպես էլ հոգնակի, կարող ենք օգտագործել «a» անորոշ հոդը, որը միշտ ցույց է տալիս ինչ-որ բանի մեկ հատ լինելը։ Կարող ենք նաև ասել կոնկրետ քանակի մասին։ Բացի այդ, կարող ենք օգտագործել this և that ցուցական դերանունները, որոնք հոգնակի թվում ունեն these և those ձևերը։"
+    },
+    {
+      "type": "paragraph",
+      "text": "These – այս, սրանք"
+    },
+    {
+      "type": "paragraph",
+      "text": "Those – այն, նրանք"
+    },
+    {
+      "type": "paragraph",
+      "text": "These sheep are black, and those are white. – Այս ոչխարները սև են, իսկ նրանք՝ սպիտակ։"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "number": 4,
+  "level": "A0",
+  "track": "grammar",
+  "title": "Բաղաձայնների համակցություններ, տառերի միացումներ",
+  "source_file": "4․ Բաղաձայնների համակցություններ, տառերի միացումներ.docx",
+  "r2_json_key": "a0/Qerakanutyun/lessons/lesson_04.json",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Բաղաձայնների համակցություններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sh         /ʃ/     shell (խեցի) ; brush (խոզանակ) ; dish (ափսե) ; fishing (ձկնորսություն)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ph        /f/     dolphin (դելֆին) ; photo (լուսանկար) ; graph (գրաֆիկ) ; trophy (մրցանակ, գավաթ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ch        /ʧ/     cheese (պանիր) ; chair (աթոռ) ; beach (լողափ) ; kitchen (խոհանոց)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ck      /k/     sock (գուլպա) ; pocket (գրպան) ; rocket (հրթիռ) ; packet (փաթեթ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ð/     this (սա) ; another (մեկ ուրիշը) ; brother (եղբայր) ; weather (եղանակ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Th"
+    },
+    {
+      "type": "paragraph",
+      "text": "/θ/      three (երեք) ; thick (հաստ) ; teeth (ատամներ) ; path (արահետ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ng    /ŋ/     ring (մատանի) ; strong (ուժեղ) ; morning (առավոտ) ; walking (քայլել, քայլելու"
+    },
+    {
+      "type": "paragraph",
+      "text": "գործընթաց)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Այլ համակցություններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ee"
+    },
+    {
+      "type": "paragraph",
+      "text": "/i:/              see, cheese, green, tree, teeth"
+    },
+    {
+      "type": "paragraph",
+      "text": "ea"
+    },
+    {
+      "type": "paragraph",
+      "text": "/i:/               sea (море), lead (вести), meat, eat, leave, speak"
+    },
+    {
+      "type": "paragraph",
+      "text": "/e/               lead (свинец), head, ready, threat, thread"
+    },
+    {
+      "type": "paragraph",
+      "text": "Չկան կանոններ այն մասին, թե երբ արտասանել /iː/, իսկ երբ /e/: Նաև \"ea\"  համադրությունն ունի այլ արտասանություններ, որոնք խմբավորված չեն կանոնների մեջ։"
+    },
+    {
+      "type": "paragraph",
+      "text": "օօ"
+    },
+    {
+      "type": "paragraph",
+      "text": "/u:/                 food, room, roof, school, soon, tooth"
+    },
+    {
+      "type": "paragraph",
+      "text": "Սա ավելի հաճախակի տարբերակ է, համեմատած /ʊ/ - ի հետ"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ʊ/                 book, cook, foot, good, look"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բացառություններ /ʌ / - ի հետ ՝ blood, flood"
+    },
+    {
+      "type": "paragraph",
+      "text": "ow"
+    },
+    {
+      "type": "paragraph",
+      "text": "/əʊ/             bow (лук), arrow (стрела), slow, flow, window"
+    },
+    {
+      "type": "paragraph",
+      "text": "Սա մի փոքր ավելի հաճախակի տարբերակ է, համեմատած /aʊ/ - ի հետ"
+    },
+    {
+      "type": "paragraph",
+      "text": "/aʊ/             bow (кланяться), allow, eyebrow, wow"
+    },
+    {
+      "type": "paragraph",
+      "text": "qu"
+    },
+    {
+      "type": "paragraph",
+      "text": "/kw/              Queen, question, quick, quality, require"
+    },
+    {
+      "type": "paragraph",
+      "text": "kn"
+    },
+    {
+      "type": "paragraph",
+      "text": "/n/               kneel, knife, knight, know, knowledge"
+    },
+    {
+      "type": "paragraph",
+      "text": "wr"
+    },
+    {
+      "type": "paragraph",
+      "text": "/r/               wreck, wrinkle, wrist, write, wrong"
+    },
+    {
+      "type": "paragraph",
+      "text": "wh"
+    },
+    {
+      "type": "paragraph",
+      "text": "/w/              what, when, where, why, white, whale"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բարբառներում wh-ն այս բոլոր օրինակներում կարող է արտասանվել որպես /hw/:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բացառություններ /h/ - ի հետ՝     who, whose, whom"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ɔ:/"
+    },
+    {
+      "type": "paragraph",
+      "text": "al              always, also, talk, walk"
+    },
+    {
+      "type": "paragraph",
+      "text": "all             all, call, small, wall"
+    },
+    {
+      "type": "paragraph",
+      "text": "aw            awful, draw, jaw, raw"
+    },
+    {
+      "type": "paragraph",
+      "text": "au             August, author, because, sausage"
+    },
+    {
+      "type": "paragraph",
+      "text": "C և g տառերի կարդալու կանոններ"
+    },
+    {
+      "type": "paragraph",
+      "text": "«C» և «g» տառերը, չնայած չեն զուգակցվում այլ բաղաձայնների հետ, բայց կարող են արտահայտել երկու տարբեր հնչյուն։"
+    },
+    {
+      "type": "paragraph",
+      "text": "C     /s/           cinema /ˈsɪnəmə/ (կինոթատրոն) ; celery /ˈseləri/ (նեխուր) ; cycle /ˈsaɪkəl/ (հեծանիվ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "C տառը կարդացվում է որպես /s/, երբ նրան հաջորդում են e, i, y տառերը։ Մնացած դեպքերում ՝"
+    },
+    {
+      "type": "paragraph",
+      "text": "/k/             camp /kæmp/ (ճամբար) ; colour /ˈkʌlə/ (գույն) ; picnic /ˈpɪknɪk/ (խնջույք, պիկնիկ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "G     /ʤ/        gentle /ˈdʒentəl/ (մեղմ, նուրբ) ; ginger /ˈdʒɪndʒə/ (կոճապղպեղ) ; age /eɪdʒ/ (տարիք)"
+    },
+    {
+      "type": "paragraph",
+      "text": "G տառը կարդացվում է որպես /ʤ/, երբ նրան հաջորդում են e, i, y տառերը։ Մնացած դեպքերում՝ /g/։"
+    },
+    {
+      "type": "paragraph",
+      "text": "/g/         game /ɡeɪm/ (խաղ) ; garden /ˈɡɑːdən/ (այգի) ; begin /bɪˈɡɪn/ (սկսել)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Բացառություններ՝ get /ɡet/ (ստանալ) ; give /ɡɪv/ (տալ) ; girl /ɡɜːl/ (աղջիկ)  և այլն։"
+    }
+  ]
+}

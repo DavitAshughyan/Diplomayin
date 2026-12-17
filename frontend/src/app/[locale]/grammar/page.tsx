@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { A0GrammarSection } from "@/components/sections/A0GrammarSection";
 import {
   buildSectionMetadata,
   SectionOverviewPage,
@@ -25,5 +26,10 @@ export default async function GrammarPage({
   const { locale } = await params;
   const activeLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   setRequestLocale(activeLocale);
-  return <SectionOverviewPage slug="grammar" locale={activeLocale} />;
+  return (
+    <>
+      <SectionOverviewPage slug="grammar" locale={activeLocale} />
+      <A0GrammarSection />
+    </>
+  );
 }

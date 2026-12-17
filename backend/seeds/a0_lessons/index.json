@@ -1,0 +1,72 @@
+[
+  {
+    "number": 1,
+    "title": "Այբուբեն, տառեր",
+    "file": "lesson_01.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_01.json",
+    "blocks_count": 25
+  },
+  {
+    "number": 2,
+    "title": "Արտասանություն։ 44 ձայն, տրանսկրիպցիա",
+    "file": "lesson_02.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_02.json",
+    "blocks_count": 130
+  },
+  {
+    "number": 3,
+    "title": "Կարդալու օրենքներ։ Բաց ու փակ վանկեր, ձայնավորների շեշտադրում",
+    "file": "lesson_03.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_03.json",
+    "blocks_count": 66
+  },
+  {
+    "number": 4,
+    "title": "Բաղաձայնների համակցություններ, տառերի միացումներ",
+    "file": "lesson_04.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_04.json",
+    "blocks_count": 50
+  },
+  {
+    "number": 5,
+    "title": "Անձնական դերանուններ",
+    "file": "lesson_05.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_05.json",
+    "blocks_count": 19
+  },
+  {
+    "number": 6,
+    "title": "Պարզ նախադասություններ",
+    "file": "lesson_06.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_06.json",
+    "blocks_count": 29
+  },
+  {
+    "number": 7,
+    "title": "Անորոշ բայ",
+    "file": "lesson_07.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_07.json",
+    "blocks_count": 27
+  },
+  {
+    "number": 8,
+    "title": "Հոգնակի թիվ",
+    "file": "lesson_08.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_08.json",
+    "blocks_count": 61
+  },
+  {
+    "number": 9,
+    "title": "Բառերի փոփոխություններ և բացառություններ",
+    "file": "lesson_09.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_09.json",
+    "blocks_count": 48
+  },
+  {
+    "number": 10,
+    "title": "to be բայ",
+    "file": "lesson_10.json",
+    "r2_json_key": "a0/Qerakanutyun/lessons/lesson_10.json",
+    "blocks_count": 31
+  }
+]

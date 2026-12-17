@@ -1,0 +1,230 @@
+{
+  "number": 1,
+  "level": "A0",
+  "track": "grammar",
+  "title": "Այբուբեն, տառեր",
+  "source_file": "1. Այբուբեն, տառեր.docx",
+  "r2_json_key": "a0/Qerakanutyun/lessons/lesson_01.json",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Անգլերեն այբուբենում կա 26 տառ՝  5 ձայնավոր և 21 բաղաձայն:"
+    },
+    {
+      "type": "paragraph",
+      "text": "А а                               В b                                C c                         D d                        Е е"
+    },
+    {
+      "type": "paragraph",
+      "text": "(էյ)                                  (բի:)                                  (սի:)                        (դի:)                         (ի:)\n/eɪ/                              /bi:/                                 /si:/                       /di:/                       /i:/"
+    },
+    {
+      "type": "paragraph",
+      "text": "F f                               G g                                 H h                         I i                            J j"
+    },
+    {
+      "type": "paragraph",
+      "text": "(էֆ)                               (ջի:)                                   (էյչ)                          (այ)                          (ջեյ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ef/                             /ʤi:/                               /eɪʧ /                       /aɪ/                       /ʤeɪ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "K k                                    L l                           M m                       N n                        O o"
+    },
+    {
+      "type": "paragraph",
+      "text": "(կեյ/քեյ)                              (էլ)                             (էմ)                           (էն)                          (օու)"
+    },
+    {
+      "type": "paragraph",
+      "text": "/keɪ/                                 /el/                         /em/                        /en/                       /əʊ/"
+    },
+    {
+      "type": "paragraph",
+      "text": "P p                                   Q q                         R r                          S s                             T t"
+    },
+    {
+      "type": "paragraph",
+      "text": "(փի:)                                    (քյու:)                   (а:(ռ))                          (էս)                              (թի:)"
+    },
+    {
+      "type": "paragraph",
+      "text": "/pi:/                                  /kju:/                     /ɑ:/                         /es/                            /ti:/"
+    },
+    {
+      "type": "paragraph",
+      "text": "U u                         V v                      W w                         X x                           Y y                       Z z"
+    },
+    {
+      "type": "paragraph",
+      "text": "(յու:)                        (վի:)                   (դաբլ յու:)                 (էկս/էքս)                    (ուայ)                     (զէդ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ju:/                       /vi:/                  /'dʌblju:/                    /eks/                       /waɪ/                   /zed/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Փակագծերում նշված է անգլերեն այբուբենի տառերի մոտավոր հայերեն արտասանությունը:"
+    },
+    {
+      "type": "paragraph",
+      "text": ":  նշանը ցույց է տալիս, որ ձայնը երկար է:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Լեզվի ստանդարտ բրիտանական տարբերակում R տառն ընդհանրապես չի արտասանվում։  Ամերիկայում, ինչպես և Անգլիայի որոշ շրջաններում, այս տառը հնչում է, բայց ոչ այնպես, ինչպես մեր հայերեն Ռ-ն, այլ ավելի շատ ինչպես Ր:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Օրինակ՝ park(այգի) – փա:(ր)ք"
+    },
+    {
+      "type": "paragraph",
+      "text": "British English             \t\t\t\t\t\tAmerican English"
+    },
+    {
+      "type": "paragraph",
+      "text": "/pɑːk/              \t\t\t\t\t\t         /pɑːrk/"
+    },
+    {
+      "type": "paragraph",
+      "text": "Y y տառը կարելի է համարել ինչպես ձայնավոր, այնպես էլ բաղաձայն:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Կարող է առաջանալ հարց, արդյոք պարտադիր է սովորել այբուբենը? Այբուբեն սովորելը պարտադիր է, քանի որ."
+    },
+    {
+      "type": "paragraph",
+      "text": "1․Ընթերցանության որոշ կանոններ կապված են այբուբենի տառերի արտասանության հետ։"
+    },
+    {
+      "type": "paragraph",
+      "text": "2․Պատահում են դեպքեր, որ մեզ հարկավոր է հստակեցնել, թե ինչպես է գրվում այս կամ այն բառը կամ անունը։"
+    }
+  ],
+  "audio": [
+    {
+      "label": "Անգլերենի այբուբեն (ABC)",
+      "r2_key": "a0/Qerakanutyun/1/Английский алфавит — ABC (www.lightaudio.ru).m4a"
+    },
+    {
+      "label": "park (UK)",
+      "r2_key": "a0/Qerakanutyun/1/Bareri artasanutyun/pronunciation_en_park (UK).mp3"
+    },
+    {
+      "label": "park (US)",
+      "r2_key": "a0/Qerakanutyun/1/Bareri artasanutyun/pronunciation_en_park (US).mp3"
+    }
+  ],
+  "alphabet_audio": [
+    {
+      "letter": "A",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/A.mp3"
+    },
+    {
+      "letter": "B",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/B.mp3"
+    },
+    {
+      "letter": "C",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/C.mp3"
+    },
+    {
+      "letter": "D",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/D.mp3"
+    },
+    {
+      "letter": "E",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/E.mp3"
+    },
+    {
+      "letter": "F",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/F.mp3"
+    },
+    {
+      "letter": "G",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/G.mp3"
+    },
+    {
+      "letter": "H",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/H.mp3"
+    },
+    {
+      "letter": "I",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/I.mp3"
+    },
+    {
+      "letter": "J",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/J.mp3"
+    },
+    {
+      "letter": "K",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/K.mp3"
+    },
+    {
+      "letter": "L",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/L.mp3"
+    },
+    {
+      "letter": "M",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/M.mp3"
+    },
+    {
+      "letter": "N",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/N.mp3"
+    },
+    {
+      "letter": "O",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/O.mp3"
+    },
+    {
+      "letter": "P",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/P.mp3"
+    },
+    {
+      "letter": "Q",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/Q.mp3"
+    },
+    {
+      "letter": "R",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/R.mp3"
+    },
+    {
+      "letter": "S",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/S.mp3"
+    },
+    {
+      "letter": "T",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/T.mp3"
+    },
+    {
+      "letter": "U",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/U.mp3"
+    },
+    {
+      "letter": "V",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/V.mp3"
+    },
+    {
+      "letter": "W",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/W.mp3"
+    },
+    {
+      "letter": "X",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/X.mp3"
+    },
+    {
+      "letter": "Y",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/Y.mp3"
+    },
+    {
+      "letter": "Z",
+      "r2_key": "a0/Qerakanutyun/1/English_Alphabet_26_Audio_Files/Z.mp3"
+    }
+  ]
+}
