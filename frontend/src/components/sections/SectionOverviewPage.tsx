@@ -105,13 +105,14 @@ export async function SectionOverviewPage({
             {tCommon("supportedLevels")}
           </h2>
           <div className="flex flex-wrap gap-2">
-            {CEFR_LEVELS.map((level) => (
-              <span
+            {(slug === "grammar" ? CEFR_LEVELS : CEFR_LEVELS.filter((l) => l !== "A0")).map((level) => (
+              <Link
                 key={level}
-                className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
+                href={`?level=${level}`}
+                className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-800"
               >
                 {level}
-              </span>
+              </Link>
             ))}
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { A1TrackSection } from "@/components/sections/A1TrackSection";
 import {
   buildSectionMetadata,
   SectionOverviewPage,
@@ -25,5 +26,10 @@ export default async function WritingPage({
   const { locale } = await params;
   const activeLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   setRequestLocale(activeLocale);
-  return <SectionOverviewPage slug="writing" locale={activeLocale} />;
+  return (
+    <>
+      <SectionOverviewPage slug="writing" locale={activeLocale} />
+      <A1TrackSection track="Writing" sectionLabel="գրավոր խոսքի" />
+    </>
+  );
 }

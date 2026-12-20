@@ -1,3 +1,5 @@
+from urllib.parse import quote
+
 import boto3
 from botocore.config import Config
 
@@ -23,5 +25,5 @@ def get_r2_client():
 def build_r2_public_url(object_key: str) -> str:
     """Build the public URL for an object stored in Cloudflare R2."""
     base = settings.R2_PUBLIC_URL.rstrip("/")
-    key = object_key.lstrip("/")
+    key = quote(object_key.lstrip("/"), safe="/")
     return f"{base}/{key}" if base else key

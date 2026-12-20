@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { A0GrammarSection } from "@/components/sections/A0GrammarSection";
 import {
@@ -29,7 +30,9 @@ export default async function GrammarPage({
   return (
     <>
       <SectionOverviewPage slug="grammar" locale={activeLocale} />
-      <A0GrammarSection />
+      <Suspense fallback={null}>
+        <A0GrammarSection />
+      </Suspense>
     </>
   );
 }

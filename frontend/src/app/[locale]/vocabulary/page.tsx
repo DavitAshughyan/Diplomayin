@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { A1VocabularySection } from "@/components/sections/A1VocabularySection";
 import {
   buildSectionMetadata,
   SectionOverviewPage,
@@ -25,5 +26,10 @@ export default async function VocabularyPage({
   const { locale } = await params;
   const activeLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   setRequestLocale(activeLocale);
-  return <SectionOverviewPage slug="vocabulary" locale={activeLocale} />;
+  return (
+    <>
+      <SectionOverviewPage slug="vocabulary" locale={activeLocale} />
+      <A1VocabularySection />
+    </>
+  );
 }

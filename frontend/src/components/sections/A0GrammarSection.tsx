@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface AudioItem {
@@ -36,22 +37,37 @@ interface A0Response {
 }
 
 export function A0GrammarSection() {
+  const searchParams = useSearchParams();
+  const level = (searchParams.get("level") || "A0").toUpperCase();
+
   const [data, setData] = useState<A0Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
+    setError(null);
+    setCurrentIndex(0);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
-    fetch(`${apiUrl}/a0`)
+    const endpoint = level === "A1" ? `${apiUrl}/a1?track=Grammar` : `${apiUrl}/a0`;
+
+    fetch(endpoint)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((json: A0Response) => setData(json))
+      .then((json) => {
+        const lessons = json.grammar || json.lessons || [];
+        setData({
+          level: json.level || level,
+          total_lessons: json.total_lessons || lessons.length,
+          grammar: lessons,
+        });
+      })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [level]);
 
   const playAudio = (url: string) => {
     const audio = new Audio(url);
@@ -78,12 +94,47 @@ export function A0GrammarSection() {
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < data.grammar.length - 1;
 
+  const audioByLabel = new Map<string, string>();
+  (lesson.audio || []).forEach((a) => {
+    audioByLabel.set(a.label.trim().toLowerCase(), a.url);
+    const anyA = a as unknown as { id?: string };
+    if (anyA.id) {
+      audioByLabel.set(String(anyA.id).trim().toLowerCase(), a.url);
+    }
+  });
+
+  const getCellText = (cell: unknown): string => {
+    if (typeof cell === "string") return cell;
+    if (Array.isArray(cell)) {
+      return cell.map((item) => getCellText(item)).join(", ");
+    }
+    if (cell && typeof cell === "object") {
+      const obj = cell as { text?: unknown; word?: unknown; label?: unknown };
+      if (obj.text !== undefined) return String(obj.text);
+      if (obj.word !== undefined) return String(obj.word);
+      if (obj.label !== undefined) return String(obj.label);
+    }
+    return cell == null ? "" : String(cell);
+  };
+
+  const findAudioForCell = (cell: unknown): string | undefined => {
+    if (cell && typeof cell === "object" && "audio_id" in cell) {
+      const aid = String((cell as { audio_id?: unknown }).audio_id ?? "").trim().toLowerCase();
+      if (aid && audioByLabel.has(aid)) return audioByLabel.get(aid);
+    }
+    const clean = getCellText(cell).trim().toLowerCase();
+    if (!clean) return undefined;
+    if (audioByLabel.has(clean)) return audioByLabel.get(clean);
+    const firstWord = clean.split(/[\s(/,]+/)[0];
+    return audioByLabel.get(firstWord);
+  };
+
   return (
     <section className="mx-auto max-w-5xl space-y-6 px-6 pb-14">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            A0 Մակարդակ • Դաս {lesson.number} / {data.grammar.length}
+            {data.level} Մակարդակ • Դաս {lesson.number} / {data.grammar.length}
           </span>
           <h2 className="text-2xl font-bold tracking-tight">
             {lesson.number}. {lesson.title}
@@ -193,6 +244,15 @@ export function A0GrammarSection() {
             );
           }
           if (block.type === "table") {
+            const headerText = (block.headers || []).join(" ").toLowerCase();
+            const isGrammarInflectionTable =
+              headerText.includes("եզակի թիվ") ||
+              headerText.includes("հոգնակի թիվ") ||
+              headerText.includes("նոր բառ") ||
+              headerText.includes("մակբայ") ||
+              headerText.includes("կանոն") ||
+              headerText.includes("երրորդ դեմք");
+
             return (
               <div key={idx} className="overflow-x-auto rounded-md border">
                 <table className="w-full border-collapse text-sm">
@@ -210,11 +270,87 @@ export function A0GrammarSection() {
                   <tbody>
                     {block.rows.map((row, rIdx) => (
                       <tr key={rIdx} className="odd:bg-background even:bg-muted/20">
-                        {row.map((cell, cIdx) => (
-                          <td key={cIdx} className="border-t px-3 py-2">
-                            {cell}
-                          </td>
-                        ))}
+                        {row.map((cell, cIdx) => {
+                          if (Array.isArray(cell)) {
+                            return (
+                              <td key={cIdx} className="border-t px-3 py-2">
+                                <div className="flex flex-wrap gap-1.5">
+                                  {cell.map((item, iIdx) => {
+                                    const itemLabel = getCellText(item);
+                                    const itemAudio = findAudioForCell(item);
+                                    return itemAudio ? (
+                                      <button
+                                        key={iIdx}
+                                        type="button"
+                                        onClick={() => playAudio(itemAudio)}
+                                        className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-xs font-medium text-primary hover:bg-accent"
+                                        title="Լսել արտասանությունը"
+                                      >
+                                        <span>{itemLabel}</span>
+                                        <span>🔊</span>
+                                      </button>
+                                    ) : (
+                                      <span key={iIdx} className="text-sm">
+                                        {itemLabel}
+                                        {iIdx < cell.length - 1 ? "," : ""}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
+                              </td>
+                            );
+                          }
+                          const cellLabel = getCellText(cell);
+                          if (!isGrammarInflectionTable && typeof cell === "string" && cell.includes(",")) {
+                            const parts = cell.split(",").map((p) => p.trim()).filter(Boolean);
+                            const anyAudio = parts.some((p) => findAudioForCell(p));
+                            if (anyAudio) {
+                              return (
+                                <td key={cIdx} className="border-t px-3 py-2">
+                                  <div className="flex flex-wrap gap-1.5">
+                                    {parts.map((part, pIdx) => {
+                                      const partAudio = findAudioForCell(part);
+                                      return partAudio ? (
+                                        <button
+                                          key={pIdx}
+                                          type="button"
+                                          onClick={() => playAudio(partAudio)}
+                                          className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-xs font-medium text-primary hover:bg-accent"
+                                          title="Լսել արտասանությունը"
+                                        >
+                                          <span>{part}</span>
+                                          <span>🔊</span>
+                                        </button>
+                                      ) : (
+                                        <span key={pIdx} className="text-sm">
+                                          {part}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
+                                </td>
+                              );
+                            }
+                          }
+                          const audioUrl = isGrammarInflectionTable ? undefined : findAudioForCell(cell);
+                          return (
+                            <td key={cIdx} className="border-t px-3 py-2">
+                              {audioUrl ? (
+                                <button
+                                  type="button"
+                                  onClick={() => playAudio(audioUrl)}
+                                  className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+                                  title="Լսել արտասանությունը"
+                                >
+                                  <span>{cellLabel}</span>
+                                  <span className="text-xs">🔊</span>
+                                </button>
+                              ) : (
+                                cellLabel
+                              )}
+                            </td>
+                          );
+                        })}
                       </tr>
                     ))}
                   </tbody>

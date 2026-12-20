@@ -43,11 +43,11 @@ export const CORE_TRACKS: LearningSection[] = [
     title: "Vocabulary",
     navLabel: "Vocabulary",
     category: "core",
-    levels: "A0 – B2",
+    levels: "A1 – B2",
     shortDescription:
       "Thematic word lists, pronunciation audio, flashcards, and unfamiliar word tracking.",
     seoDescription:
-      "Build English vocabulary from A0 to B2 with thematic word packs, pronunciation audio, flashcards, and spaced review.",
+      "Build English vocabulary from A1 to B2 with thematic word packs, pronunciation audio, flashcards, and spaced review.",
     icon: "languages",
     highlights: ["Thematic word packs", "Audio pronunciation", "Flashcards & word matching"],
   },
