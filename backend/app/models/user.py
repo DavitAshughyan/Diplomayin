@@ -28,6 +28,7 @@ class UserPreferences(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
+    display_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
     interface_lang: Mapped[str] = mapped_column(String(10), nullable=False, default="en")
     current_level: Mapped[str] = mapped_column(String(10), nullable=False, default="A0")
     target_level: Mapped[str] = mapped_column(String(10), nullable=False, default="B2")

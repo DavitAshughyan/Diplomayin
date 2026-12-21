@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { A1TrackSection } from "@/components/sections/A1TrackSection";
+import { AiTopicSuggestionsPanel } from "@/components/sections/AiTopicSuggestionsPanel";
 import {
   buildSectionMetadata,
   SectionOverviewPage,
@@ -30,6 +31,7 @@ export default async function WritingPage({
   return (
     <>
       <SectionOverviewPage slug="writing" locale={activeLocale} />
+      <AiTopicSuggestionsPanel track="writing" />
       <Suspense fallback={null}>
         <A1TrackSection track="Writing" sectionLabel="գրավոր խոսքի" />
       </Suspense>

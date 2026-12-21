@@ -18,18 +18,23 @@ import {
   type GuestMigrationResponse,
   type MessageResponse,
   type TokenResponse,
+  type UserPreferences,
+  type UserPreferencesUpdatePayload,
 } from "@/lib/auth-api";
 import { clearGuestState, getGuestState, hasGuestProgress } from "@/lib/guest-storage";
 
 interface AuthContextValue {
   user: AuthUser | null;
   accessToken: string | null;
+  preferences: UserPreferences | null;
   isLoading: boolean;
   lastMigrationResult: GuestMigrationResponse | null;
   login: (email: string, password: string) => Promise<TokenResponse>;
   register: (email: string, password: string) => Promise<TokenResponse>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<TokenResponse | null>;
+  refreshPreferences: () => Promise<UserPreferences | null>;
+  updatePreferences: (payload: UserPreferencesUpdatePayload) => Promise<UserPreferences>;
   forgotPassword: (email: string) => Promise<ForgotPasswordResponse>;
   resetPassword: (token: string, newPassword: string) => Promise<MessageResponse>;
   authFetch: (path: string, init?: RequestInit) => Promise<Response>;
@@ -40,6 +45,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [preferences, setPreferences] = useState<UserPreferences | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [lastMigrationResult, setLastMigrationResult] =
     useState<GuestMigrationResponse | null>(null);
@@ -53,7 +59,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     accessTokenRef.current = nextToken;
     setAccessToken(nextToken);
     setUser(session?.user ?? null);
+    if (!session) {
+      setPreferences(null);
+    }
   }, []);
+
+  const loadPreferencesWithToken = useCallback(
+    async (token: string): Promise<UserPreferences | null> => {
+      try {
+        const prefs = await authApi.getPreferences(token);
+        setPreferences(prefs);
+        return prefs;
+      } catch {
+        return null;
+      }
+    },
+    [],
+  );
 
   const syncGuestStateIfNeeded = useCallback(
     async (token: string): Promise<GuestMigrationResponse | null> => {
@@ -98,6 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const session = await authApi.refresh();
         applySession(session);
         await syncGuestStateIfNeeded(session.access_token);
+        await loadPreferencesWithToken(session.access_token);
         return session;
       } catch {
         applySession(null);
@@ -109,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     refreshInFlightRef.current = promise;
     return promise;
-  }, [applySession, syncGuestStateIfNeeded]);
+  }, [applySession, loadPreferencesWithToken, syncGuestStateIfNeeded]);
 
   useEffect(() => {
     let active = true;
@@ -129,9 +152,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const session = await authApi.login(email, password);
       applySession(session);
       await syncGuestStateIfNeeded(session.access_token);
+      await loadPreferencesWithToken(session.access_token);
       return session;
     },
-    [applySession, syncGuestStateIfNeeded],
+    [applySession, loadPreferencesWithToken, syncGuestStateIfNeeded],
   );
 
   const register = useCallback(
@@ -139,9 +163,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const session = await authApi.register(email, password);
       applySession(session);
       await syncGuestStateIfNeeded(session.access_token);
+      await loadPreferencesWithToken(session.access_token);
       return session;
     },
-    [applySession, syncGuestStateIfNeeded],
+    [applySession, loadPreferencesWithToken, syncGuestStateIfNeeded],
   );
 
   const logout = useCallback(async () => {
@@ -187,17 +212,82 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [refreshSession],
   );
 
+  const refreshPreferences = useCallback(async (): Promise<UserPreferences | null> => {
+    let token = accessTokenRef.current;
+    if (!token) {
+      const refreshed = await refreshSession();
+      token = refreshed?.access_token ?? null;
+    }
+    if (!token) return null;
+    return loadPreferencesWithToken(token);
+  }, [loadPreferencesWithToken, refreshSession]);
+
+  const updatePreferences = useCallback(
+    async (payload: UserPreferencesUpdatePayload): Promise<UserPreferences> => {
+      let token = accessTokenRef.current;
+      if (!token) {
+        const refreshed = await refreshSession();
+        token = refreshed?.access_token ?? null;
+      }
+      if (!token) {
+        throw new ApiError(401, "Authentication required");
+      }
+
+      let previousPreferences: UserPreferences | null = null;
+      setPreferences((prev) => {
+        previousPreferences = prev;
+        if (!prev) return prev;
+        return {
+          ...prev,
+          ...(payload.display_name !== undefined ? { display_name: payload.display_name } : {}),
+          ...(payload.interface_lang !== undefined
+            ? { interface_lang: payload.interface_lang }
+            : {}),
+          ...(payload.current_level !== undefined ? { current_level: payload.current_level } : {}),
+          ...(payload.target_level !== undefined ? { target_level: payload.target_level } : {}),
+          ...(payload.interests !== undefined ? { interests: payload.interests } : {}),
+          ...(payload.card_layout_order !== undefined
+            ? { card_layout_order: payload.card_layout_order }
+            : {}),
+        };
+      });
+
+      try {
+        const updated = await authApi.updatePreferences(token, payload);
+        setPreferences(updated);
+        return updated;
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 401) {
+          const refreshed = await refreshSession();
+          if (refreshed?.access_token) {
+            const retried = await authApi.updatePreferences(refreshed.access_token, payload);
+            setPreferences(retried);
+            return retried;
+          }
+        }
+        if (previousPreferences) {
+          setPreferences(previousPreferences);
+        }
+        throw err;
+      }
+    },
+    [refreshSession],
+  );
+
   return (
     <AuthContext.Provider
       value={{
         user,
         accessToken,
+        preferences,
         isLoading,
         lastMigrationResult,
         login,
         register,
         logout,
         refreshSession,
+        refreshPreferences,
+        updatePreferences,
         forgotPassword,
         resetPassword,
         authFetch,

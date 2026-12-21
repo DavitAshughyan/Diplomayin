@@ -143,13 +143,21 @@ export function SettingsView() {
         </section>
       ) : (
         <section className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="space-y-1">
-            <h2 className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
-              {tSettings("accountTitle")}
-            </h2>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              {user.email} • {tAuth("role")}: {user.role}
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+                {tSettings("accountTitle")}
+              </h2>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                {user.email} • {tAuth("role")}: {user.role}
+              </p>
+            </div>
+            <Link
+              href="/profile"
+              className="inline-flex h-9 items-center justify-center rounded-lg bg-zinc-950 px-4 text-xs font-medium text-white transition hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              {tSettings("openProfile")}
+            </Link>
           </div>
 
           {lastMigrationResult ? (

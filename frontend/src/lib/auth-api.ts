@@ -1,8 +1,11 @@
-import type { GuestStateV1 } from "@/lib/guest-storage";
+import type { CefrLevel, GuestStateV1 } from "@/lib/guest-storage";
 
 export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000")
   .replace(/\/+$/, "")
   .replace(/\/api\/v1$/, "");
+
+export type InterfaceLang = "en" | "hy" | "ru";
+export type SuggestionTrack = "writing" | "speaking";
 
 export interface AuthUser {
   id: string;
@@ -35,6 +38,43 @@ export interface GuestMigrationResponse {
   bookmarks_merged: number;
   current_level: string;
   card_layout_order: string[];
+}
+
+export interface UserPreferences {
+  user_id: string;
+  email: string;
+  display_name: string | null;
+  interface_lang: InterfaceLang;
+  current_level: CefrLevel;
+  target_level: CefrLevel;
+  interests: string[];
+  card_layout_order: string[];
+}
+
+export interface UserPreferencesUpdatePayload {
+  display_name?: string | null;
+  interface_lang?: InterfaceLang;
+  current_level?: CefrLevel;
+  target_level?: CefrLevel;
+  interests?: string[];
+  card_layout_order?: string[];
+}
+
+export interface TopicSuggestionItem {
+  id: string;
+  interest: string;
+  level: CefrLevel;
+  title: string;
+  prompt: string;
+}
+
+export interface TopicSuggestionsResponse {
+  track: SuggestionTrack;
+  effective_level: CefrLevel;
+  display_name: string | null;
+  interests: string[];
+  personalized: boolean;
+  suggestions: TopicSuggestionItem[];
 }
 
 export class ApiError extends Error {
@@ -141,5 +181,42 @@ export const authApi = {
       },
       body: JSON.stringify(payload),
     });
+  },
+
+  getPreferences(accessToken: string): Promise<UserPreferences> {
+    return requestJson<UserPreferences>("/api/v1/users/me/preferences", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+  },
+
+  updatePreferences(
+    accessToken: string,
+    payload: UserPreferencesUpdatePayload,
+  ): Promise<UserPreferences> {
+    return requestJson<UserPreferences>("/api/v1/users/me/preferences", {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(payload),
+    });
+  },
+
+  getTopicSuggestions(
+    accessToken: string,
+    track: SuggestionTrack,
+  ): Promise<TopicSuggestionsResponse> {
+    return requestJson<TopicSuggestionsResponse>(
+      `/api/v1/users/me/topic-suggestions?track=${encodeURIComponent(track)}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      },
+    );
   },
 };

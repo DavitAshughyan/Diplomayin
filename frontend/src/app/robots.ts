@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/learning-space", "/reset-password", "/settings"],
+        disallow: ["/learning-space", "/profile", "/reset-password", "/settings"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

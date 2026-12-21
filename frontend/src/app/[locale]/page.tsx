@@ -35,6 +35,7 @@ export default async function Home({
   setRequestLocale(activeLocale);
 
   const t = await getTranslations({ locale: activeLocale, namespace: "Home" });
+  const tSections = await getTranslations({ locale: activeLocale, namespace: "Sections" });
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -89,8 +90,10 @@ export default async function Home({
         </div>
 
         <OrderedSectionCards
+          columns={3}
           items={CORE_TRACKS.map((track) => ({
             slug: track.slug,
+            title: tSections(`${track.slug}.title`),
             node: <SectionCard section={track} locale={activeLocale} />,
           }))}
         />
@@ -110,11 +113,14 @@ export default async function Home({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {SPECIAL_SECTIONS.map((section) => (
-            <SectionCard key={section.slug} section={section} locale={activeLocale} />
-          ))}
-        </div>
+        <OrderedSectionCards
+          columns={2}
+          items={SPECIAL_SECTIONS.map((section) => ({
+            slug: section.slug,
+            title: tSections(`${section.slug}.title`),
+            node: <SectionCard section={section} locale={activeLocale} />,
+          }))}
+        />
       </section>
     </main>
   );

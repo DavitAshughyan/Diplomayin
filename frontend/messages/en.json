@@ -187,13 +187,46 @@
     "moveEarlier": "Move card earlier",
     "moveLater": "Move card later",
     "resetOrder": "Reset card order",
-    "clearProgress": "Clear local guest progress"
+    "clearProgress": "Clear local guest progress",
+    "dragHandle": "Reorder {title}",
+    "dndInstructions": "To pick up a section card, press Space or Enter. Use the arrow keys to move the card, Space or Enter to drop it in its new position, or Escape to cancel."
   },
   "Settings": {
     "title": "Settings",
     "subtitle": "Manage your learning level, local guest progress, and interface preferences.",
     "languageTitle": "Interface Language",
     "languageDesc": "Choose the display language for menus and instructions.",
-    "accountTitle": "Account & Sync Status"
+    "accountTitle": "Account & Sync Status",
+    "openProfile": "Open Profile & Preferences"
+  },
+  "Profile": {
+    "title": "Profile & Preferences",
+    "subtitle": "Customize your display name, interface language, target CEFR level, and preferred AI topics.",
+    "signInRequired": "Sign in or create an account to customize your profile and AI topic preferences.",
+    "displayNameLabel": "Display Name",
+    "displayNamePlaceholder": "How should the AI tutor address you?",
+    "interfaceLangLabel": "Interface Language",
+    "currentLevelLabel": "Current Level",
+    "targetLevelLabel": "Target Level (A0 – B2)",
+    "interestsLabel": "Preferred Topics & Interests",
+    "interestsHint": "Select or add topics—these immediately tailor your AI Writing and Speaking prompts.",
+    "customInterestPlaceholder": "Add a custom topic (e.g. Photography)...",
+    "addTopic": "Add",
+    "saveButton": "Save Preferences",
+    "saving": "Saving...",
+    "savedSuccess": "Preferences saved! AI Writing & Speaking suggestions are updated.",
+    "tryWriting": "View AI Writing Topics",
+    "trySpeaking": "View AI Speaking Topics"
+  },
+  "AiSuggestions": {
+    "writingHeading": "AI Writing Topic Suggestions",
+    "speakingHeading": "AI Speaking Topic Suggestions",
+    "personalizedBadge": "Tailored to your profile",
+    "defaultBadge": "General topics",
+    "guestHint": "Sign in and set your target level & interests in Profile to get personalized AI prompts.",
+    "customizeProfile": "Customize topics in Profile",
+    "selectPrompt": "Practice this topic",
+    "activePromptLabel": "Selected Prompt",
+    "draftPlaceholder": "Write your response or speaking notes here..."
   }
 }

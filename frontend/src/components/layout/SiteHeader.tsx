@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { user, isLoading, logout } = useAuth();
+  const { user, preferences, isLoading, logout } = useAuth();
   const tCommon = useTranslations("Common");
   const tNav = useTranslations("Nav");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:border-zinc-800 dark:bg-zinc-950/90">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="flex min-h-16 w-full items-center justify-between gap-2 px-4 py-2 sm:px-6">
         {/* Brand */}
         <Link
           href="/"
@@ -41,7 +41,7 @@ export function SiteHeader() {
         {/* Desktop Navigation (>=1024px) */}
         <nav
           aria-label="Main navigation"
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto lg:flex xl:gap-1"
+          className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-0.5 lg:flex xl:gap-1"
         >
           {ALL_PUBLIC_SECTIONS.map((section) => {
             const active = isActive(section.href);
@@ -102,12 +102,13 @@ export function SiteHeader() {
             <span className="text-xs text-zinc-400">...</span>
           ) : user ? (
             <div className="flex items-center gap-2">
-              <span
-                className="hidden max-w-[120px] truncate text-xs text-zinc-600 xl:inline dark:text-zinc-400"
+              <Link
+                href="/profile"
+                className="hidden max-w-[130px] truncate rounded-md px-2 py-1 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950 xl:inline dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
                 title={user.email}
               >
-                {user.email}
-              </span>
+                {preferences?.display_name || user.email}
+              </Link>
               <Button variant="outline" size="sm" onClick={() => void logout()}>
                 <LogOut className="size-3.5" aria-hidden="true" />
                 {tCommon("signOut")}
@@ -229,9 +230,13 @@ export function SiteHeader() {
           <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
             {user ? (
               <div className="flex items-center justify-between gap-3">
-                <span className="truncate text-xs text-zinc-600 dark:text-zinc-400">
-                  {user.email}
-                </span>
+                <Link
+                  href="/profile"
+                  onClick={handleCloseMenu}
+                  className="truncate text-xs font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300"
+                >
+                  {preferences?.display_name || user.email}
+                </Link>
                 <Button
                   variant="outline"
                   size="sm"

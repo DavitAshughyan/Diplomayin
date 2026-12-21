@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
+import { AiTopicSuggestionsPanel } from "@/components/sections/AiTopicSuggestionsPanel";
 import {
   buildSectionMetadata,
   SectionOverviewPage,
@@ -25,5 +26,10 @@ export default async function SpeakingPage({
   const { locale } = await params;
   const activeLocale = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
   setRequestLocale(activeLocale);
-  return <SectionOverviewPage slug="speaking" locale={activeLocale} />;
+  return (
+    <>
+      <SectionOverviewPage slug="speaking" locale={activeLocale} />
+      <AiTopicSuggestionsPanel track="speaking" />
+    </>
+  );
 }

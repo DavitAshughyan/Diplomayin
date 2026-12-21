@@ -31,6 +31,7 @@ export function LearningSpaceView() {
       title: t("profileTitle"),
       description: t("profileDesc"),
       icon: Settings,
+      href: "/profile" as const,
     },
   ];
 
@@ -86,11 +87,8 @@ export function LearningSpaceView() {
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {subsections.map((item) => {
           const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="space-y-2 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
-            >
+          const cardContent = (
+            <>
               <div className="flex items-center gap-2.5">
                 <Icon className="size-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
@@ -100,6 +98,27 @@ export function LearningSpaceView() {
               <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {item.description}
               </p>
+            </>
+          );
+
+          if ("href" in item && item.href) {
+            return (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="space-y-2 rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-zinc-400 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600"
+              >
+                {cardContent}
+              </Link>
+            );
+          }
+
+          return (
+            <div
+              key={item.title}
+              className="space-y-2 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              {cardContent}
             </div>
           );
         })}
