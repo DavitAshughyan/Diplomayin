@@ -21,7 +21,7 @@ async def get_a1_content(
             obj["Key"]
             for page in paginator.paginate(Bucket=settings.R2_BUCKET_NAME, Prefix=prefix)
             for obj in page.get("Contents", [])
-            if obj["Key"].endswith(".json") and "lesson_" in obj["Key"]
+            if obj["Key"].endswith(".json")
         )
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Failed to connect to R2: {exc}") from exc
@@ -39,6 +39,10 @@ async def get_a1_content(
                 }
                 for a in lesson["audio"]
             ]
+        if "words" in lesson and isinstance(lesson["words"], list):
+            for w in lesson["words"]:
+                if isinstance(w, dict) and isinstance(w.get("audio"), dict) and "r2_key" in w["audio"]:
+                    w["audio"]["url"] = build_r2_public_url(w["audio"]["r2_key"])
         lessons.append(lesson)
 
     lessons.sort(key=lambda x: x.get("number", 0))
