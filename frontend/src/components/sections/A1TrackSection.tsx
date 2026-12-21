@@ -23,6 +23,182 @@ interface MatchPair {
   right: string;
 }
 
+interface WordOrderItem {
+  words?: string[];
+  question?: string;
+  options?: string[];
+  answer: string;
+}
+
+function TranslationExercise({
+  startNumber,
+  items,
+}: {
+  startNumber: number;
+  items: WordOrderItem[];
+}) {
+  const [inputs, setInputs] = useState<Record<number, string>>({});
+  const [checked, setChecked] = useState<Record<number, boolean>>({});
+  const normalize = (s: string) => s.trim().replace(/[.!?]+$/, "").toLowerCase();
+
+  return (
+    <div className="space-y-4 pt-2">
+      {items.map((item, idx) => {
+        const val = inputs[idx] || "";
+        const isChecked = !!checked[idx];
+        const isCorrect = isChecked && normalize(val) === normalize(item.answer);
+        const isWrong = isChecked && !isCorrect;
+
+        return (
+          <div key={idx} className="space-y-2 rounded-md border bg-muted/20 p-4">
+            <p className="font-medium">
+              {startNumber + idx}. Թարգմանիր անգլերեն՝ {item.question}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="text"
+                value={val}
+                onChange={(e) => {
+                  setChecked((prev) => ({ ...prev, [idx]: false }));
+                  setInputs((prev) => ({ ...prev, [idx]: e.target.value }));
+                }}
+                placeholder="Գրիր թարգմանությունը..."
+                className={`min-w-60 flex-1 rounded-md border px-3 py-1.5 text-sm ${
+                  isCorrect
+                    ? "border-emerald-500 bg-emerald-500/15"
+                    : isWrong
+                      ? "border-red-500 bg-red-500/15"
+                      : "bg-background"
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setChecked((prev) => ({ ...prev, [idx]: true }))}
+                className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
+              >
+                Ստուգել
+              </button>
+            </div>
+            {isWrong && (
+              <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                Ճիշտը՝ {item.answer}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function WordOrderExercise({
+  startNumber,
+  items,
+}: {
+  startNumber: number;
+  items: WordOrderItem[];
+}) {
+  const [selectedIndices, setSelectedIndices] = useState<Record<number, number[]>>({});
+  const [checked, setChecked] = useState<Record<number, boolean>>({});
+
+  return (
+    <div className="space-y-4 pt-2">
+      {items.map((item, idx) => {
+        const chosen = selectedIndices[idx] || [];
+        const isChecked = !!checked[idx];
+        const words = item.words || [];
+        const builtSentence = chosen.map((wIdx) => words[wIdx]).join(" ");
+        const normalize = (s: string) => s.trim().replace(/[.!?]+$/, "").toLowerCase();
+        const isCorrect = isChecked && normalize(builtSentence) === normalize(item.answer);
+        const isWrong = isChecked && !isCorrect;
+
+        return (
+          <div key={idx} className="space-y-3 rounded-md border bg-muted/20 p-4">
+            <p className="font-medium">
+              {startNumber + idx}. Կազմիր նախադասություն տրված բառերից՝
+            </p>
+
+            <div
+              className={`min-h-10 rounded border px-3 py-2 text-sm ${
+                isCorrect
+                  ? "border-emerald-500 bg-emerald-500/15"
+                  : isWrong
+                    ? "border-red-500 bg-red-500/15"
+                    : "bg-background"
+              }`}
+            >
+              {chosen.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {chosen.map((wIdx, pos) => (
+                    <button
+                      key={pos}
+                      type="button"
+                      onClick={() => {
+                        setChecked((prev) => ({ ...prev, [idx]: false }));
+                        setSelectedIndices((prev) => ({
+                          ...prev,
+                          [idx]: (prev[idx] || []).filter((_, i) => i !== pos),
+                        }));
+                      }}
+                      className="rounded border bg-background px-2 py-0.5 font-medium text-foreground hover:bg-accent"
+                    >
+                      {words[wIdx]}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-muted-foreground">Սեղմիր բառերի վրա՝ նախադասություն կազմելու համար</span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {(item.words || []).map((word, wIdx) => {
+                const used = chosen.includes(wIdx);
+                return (
+                  <button
+                    key={wIdx}
+                    type="button"
+                    disabled={used}
+                    onClick={() => {
+                      setChecked((prev) => ({ ...prev, [idx]: false }));
+                      setSelectedIndices((prev) => ({
+                        ...prev,
+                        [idx]: [...(prev[idx] || []), wIdx],
+                      }));
+                    }}
+                    className={`rounded border px-2.5 py-1 text-sm transition-colors ${
+                      used
+                        ? "cursor-default border-dashed opacity-40"
+                        : "bg-background hover:bg-accent"
+                    }`}
+                  >
+                    {word}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setChecked((prev) => ({ ...prev, [idx]: true }))}
+                className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
+              >
+                Ստուգել
+              </button>
+              {isWrong && (
+                <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                  Ճիշտը՝ {item.answer}
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function MatchExercise({
   exerciseNumber,
   title,
@@ -188,6 +364,7 @@ type LessonBlock =
       question?: string;
       options?: string[];
       pairs?: MatchPair[];
+      items?: WordOrderItem[];
       correct_answer?: boolean | number | string | Record<string, string>;
       explanation?: string;
       title?: string;
@@ -390,6 +567,103 @@ export function A1TrackSection({
             );
           }
           if (block.type === "quiz" || block.type === "exercise") {
+            if (
+              block.type === "exercise" &&
+              block.exercise_type === "word_order" &&
+              block.items &&
+              block.items.length > 0
+            ) {
+              const startNum = exerciseCounter + 1;
+              exerciseCounter += block.items.length;
+              return (
+                <WordOrderExercise
+                  key={idx}
+                  startNumber={startNum}
+                  items={block.items}
+                />
+              );
+            }
+            if (
+              block.type === "exercise" &&
+              block.exercise_type === "translation" &&
+              block.items &&
+              block.items.length > 0
+            ) {
+              const startNum = exerciseCounter + 1;
+              exerciseCounter += block.items.length;
+              return (
+                <TranslationExercise
+                  key={idx}
+                  startNumber={startNum}
+                  items={block.items}
+                />
+              );
+            }
+            if (
+              block.type === "exercise" &&
+              block.exercise_type === "fill_blanks" &&
+              block.items &&
+              block.items.length > 0
+            ) {
+              const fillQuestions: QuizQuestion[] = block.items.map((it, iIdx) => {
+                const opts = it.options || [];
+                const correctIdx = opts.findIndex(
+                  (o) => o.trim().toLowerCase() === String(it.answer || "").trim().toLowerCase()
+                );
+                return {
+                  id: `fill-${idx}-${iIdx}`,
+                  question: it.question || "",
+                  options: opts,
+                  correct_answer: correctIdx >= 0 ? correctIdx : 0,
+                };
+              });
+              return (
+                <div key={idx} className="space-y-4 pt-2">
+                  {fillQuestions.map((q, qIdx) => {
+                    exerciseCounter += 1;
+                    const displayNum = exerciseCounter;
+                    const qKey = `${lessonNumber}-${idx}-${q.id || qIdx}`;
+                    const chosen = selectedAnswers[qKey];
+                    const isAnswered = chosen !== undefined;
+                    return (
+                      <div key={qKey} className="space-y-2 rounded-md border bg-muted/20 p-4">
+                        <p className="font-medium">
+                          {displayNum}. {q.question}
+                        </p>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {q.options.map((opt, oIdx) => {
+                            const isSelected = chosen === oIdx;
+                            const isCorrect = oIdx === q.correct_answer;
+                            let btnClass = "border bg-background hover:bg-accent";
+                            if (isAnswered) {
+                              if (isCorrect) {
+                                btnClass = "border-emerald-500 bg-emerald-500/15 font-medium text-emerald-900 dark:text-emerald-200";
+                              } else {
+                                btnClass = isSelected
+                                  ? "border-red-500 bg-red-500/20 font-medium text-red-900 dark:text-red-200"
+                                  : "border-red-300 bg-red-500/10 text-red-900/80 dark:text-red-200/80";
+                              }
+                            }
+                            return (
+                              <button
+                                key={oIdx}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedAnswers((prev) => ({ ...prev, [qKey]: oIdx }))
+                                }
+                                className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${btnClass}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            }
             if (block.type === "exercise" && block.pairs && block.pairs.length > 0) {
               exerciseCounter += 1;
               return (
