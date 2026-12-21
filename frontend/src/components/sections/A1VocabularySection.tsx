@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type LessonBlock =
@@ -31,6 +32,9 @@ interface A1Response {
 }
 
 export function A1VocabularySection() {
+  const searchParams = useSearchParams();
+  const level = (searchParams.get("level") || "A1").toUpperCase();
+
   const [data, setData] = useState<A1Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +55,7 @@ export function A1VocabularySection() {
   if (loading) {
     return (
       <section className="mx-auto max-w-5xl px-6 pb-12">
-        <p className="text-muted-foreground">Բեռնվում են A1 բառապաշարի դասերը...</p>
+        <p className="text-muted-foreground">Բեռնվում են {level} բառապաշարի դասերը...</p>
       </section>
     );
   }

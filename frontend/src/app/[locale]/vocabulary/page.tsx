@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { A1VocabularySection } from "@/components/sections/A1VocabularySection";
 import {
@@ -29,7 +30,9 @@ export default async function VocabularyPage({
   return (
     <>
       <SectionOverviewPage slug="vocabulary" locale={activeLocale} />
-      <A1VocabularySection />
+      <Suspense fallback={null}>
+        <A1VocabularySection />
+      </Suspense>
     </>
   );
 }

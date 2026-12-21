@@ -16,9 +16,10 @@ interface AlphabetAudioItem {
 type LessonBlock =
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "list"; ordered: boolean; items: string[] }
-  | { type: "callout"; variant: "example" | "note"; text: string }
-  | { type: "table"; headers?: string[]; rows: string[][] };
+  | { type: "list"; ordered?: boolean; items: string[] }
+  | { type: "callout"; variant?: "example" | "note" | "tip" | "warning"; title?: string; text: string }
+  | { type: "table"; headers?: string[]; rows: string[][] }
+  | { type: "faq"; title?: string; items: { question: string; answer: string }[] };
 
 interface GrammarLesson {
   number: number;
@@ -77,7 +78,7 @@ export function A0GrammarSection() {
   if (loading) {
     return (
       <section className="mx-auto max-w-5xl px-6 pb-12">
-        <p className="text-muted-foreground">Բեռնվում են A0 քերականության դասերը...</p>
+        <p className="text-muted-foreground">Բեռնվում են {level} քերականության դասերը...</p>
       </section>
     );
   }
@@ -93,6 +94,11 @@ export function A0GrammarSection() {
   const lesson = data.grammar[currentIndex];
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < data.grammar.length - 1;
+
+  const alphabetByLetter = new Map<string, string>();
+  (lesson.alphabet_audio || []).forEach((a) => {
+    alphabetByLetter.set(a.letter.trim().toUpperCase(), a.url);
+  });
 
   const audioByLabel = new Map<string, string>();
   (lesson.audio || []).forEach((a) => {
@@ -129,6 +135,41 @@ export function A0GrammarSection() {
     return audioByLabel.get(firstWord);
   };
 
+  const parkUkUrl = lesson.audio?.find((a) => a.label.toLowerCase().includes("british"))?.url;
+  const parkUsUrl = lesson.audio?.find((a) => a.label.toLowerCase().includes("american"))?.url;
+
+  const renderParkButtons = (text: string) => {
+    if (lesson.number !== 1 || !text.toLowerCase().includes("park") || (!parkUkUrl && !parkUsUrl)) {
+      return null;
+    }
+    return (
+      <span className="ml-2 inline-flex flex-wrap items-center gap-1.5">
+        {parkUkUrl && (
+          <button
+            type="button"
+            onClick={() => playAudio(parkUkUrl)}
+            className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-xs font-medium text-primary hover:bg-accent"
+            title="Լսել British English արտասանությունը"
+          >
+            <span>UK</span>
+            <span>🔊</span>
+          </button>
+        )}
+        {parkUsUrl && (
+          <button
+            type="button"
+            onClick={() => playAudio(parkUsUrl)}
+            className="inline-flex items-center gap-1 rounded border bg-background px-2 py-0.5 text-xs font-medium text-primary hover:bg-accent"
+            title="Լսել American English արտասանությունը"
+          >
+            <span>US</span>
+            <span>🔊</span>
+          </button>
+        )}
+      </span>
+    );
+  };
+
   return (
     <section className="mx-auto max-w-5xl space-y-6 px-6 pb-14">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
@@ -162,7 +203,7 @@ export function A0GrammarSection() {
       </div>
 
       {lesson.audio && lesson.audio.length > 0 && (
-        <div className="space-y-2 rounded-lg border bg-muted/30 p-4">
+        <div className="hidden space-y-2 rounded-lg border bg-muted/30 p-4">
           <p className="text-sm font-medium">Աուդիո նյութեր՝</p>
           <div className="flex flex-wrap gap-2">
             {lesson.audio.map((a) => (
@@ -230,16 +271,35 @@ export function A0GrammarSection() {
           }
           if (block.type === "callout") {
             const isExample = block.variant === "example";
+            const isWarning = block.variant === "warning";
             return (
               <div
                 key={idx}
                 className={`rounded-md border-l-4 p-3.5 text-sm leading-relaxed ${
                   isExample
                     ? "border-emerald-500 bg-emerald-500/10 text-foreground"
-                    : "border-amber-500 bg-amber-500/10 text-foreground"
+                    : isWarning
+                      ? "border-red-500 bg-red-500/10 text-foreground"
+                      : "border-amber-500 bg-amber-500/10 text-foreground"
                 }`}
               >
-                {block.text}
+                {block.title && <p className="mb-1 font-semibold">{block.title}</p>}
+                <p>{block.text}</p>
+              </div>
+            );
+          }
+          if (block.type === "faq") {
+            return (
+              <div key={idx} className="space-y-3 pt-2">
+                {block.title && <h3 className="text-lg font-semibold">{block.title}</h3>}
+                <div className="space-y-2">
+                  {block.items.map((item, fIdx) => (
+                    <details key={fIdx} className="rounded-md border bg-muted/20 p-3">
+                      <summary className="cursor-pointer font-medium">{item.question}</summary>
+                      <p className="mt-2 text-sm leading-relaxed text-foreground/90">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
               </div>
             );
           }
@@ -271,6 +331,89 @@ export function A0GrammarSection() {
                     {block.rows.map((row, rIdx) => (
                       <tr key={rIdx} className="odd:bg-background even:bg-muted/20">
                         {row.map((cell, cIdx) => {
+                          const cellText = getCellText(cell).trim();
+                          if (
+                            lesson.number === 1 &&
+                            headerText.includes("british english") &&
+                            cellText.toLowerCase() === "park"
+                          ) {
+                            const url = cIdx === 0 ? parkUkUrl : parkUsUrl;
+                            if (url) {
+                              return (
+                                <td key={cIdx} className="border-t px-3 py-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => playAudio(url)}
+                                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+                                    title={cIdx === 0 ? "British English" : "American English"}
+                                  >
+                                    <span>{cellText}</span>
+                                    <span className="text-xs">🔊</span>
+                                  </button>
+                                </td>
+                              );
+                            }
+                          }
+                          if (
+                            lesson.number === 1 &&
+                            cIdx === 0 &&
+                            headerText.includes("տառ") &&
+                            alphabetByLetter.has(cellText.toUpperCase())
+                          ) {
+                            const letterUrl = alphabetByLetter.get(cellText.toUpperCase())!;
+                            return (
+                              <td key={cIdx} className="border-t px-3 py-2">
+                                <button
+                                  type="button"
+                                  onClick={() => playAudio(letterUrl)}
+                                  className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
+                                  title={`Լսել ${cellText} տառը`}
+                                >
+                                  <span>{cellText}</span>
+                                  <span className="text-xs">🔊</span>
+                                </button>
+                              </td>
+                            );
+                          }
+                          if (
+                            lesson.number === 3 &&
+                            headerText.includes("բրիտանական արտասանություն") &&
+                            (cIdx === 1 || cIdx === 2)
+                          ) {
+                            const carUrl =
+                              cIdx === 1
+                                ? audioByLabel.get("car (british english)") ||
+                                  audioByLabel.get("car_uk") ||
+                                  audioByLabel.get("car (uk)")
+                                : audioByLabel.get("car (american english)") ||
+                                  audioByLabel.get("car_us") ||
+                                  audioByLabel.get("car (us)");
+                            if (carUrl) {
+                              return (
+                                <td key={cIdx} className="border-t px-3 py-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => playAudio(carUrl)}
+                                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+                                    title={cIdx === 1 ? "British English" : "American English"}
+                                  >
+                                    <span>{cellText}</span>
+                                    <span className="text-xs">🔊</span>
+                                  </button>
+                                </td>
+                              );
+                            }
+                          }
+                          const isCombinationCol =
+                            cIdx === 0 &&
+                            (block.headers?.[0] || "").toLowerCase().includes("համակցություն");
+                          if (isCombinationCol) {
+                            return (
+                              <td key={cIdx} className="border-t px-3 py-2">
+                                {getCellText(cell)}
+                              </td>
+                            );
+                          }
                           if (Array.isArray(cell)) {
                             return (
                               <td key={cIdx} className="border-t px-3 py-2">

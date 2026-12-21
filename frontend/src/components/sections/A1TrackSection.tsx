@@ -1,18 +1,204 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+
+interface AudioItem {
+  id?: string;
+  label: string;
+  url: string;
+}
+
+interface QuizQuestion {
+  id?: string;
+  type?: string;
+  question: string;
+  options: string[];
+  correct_answer: number;
+  explanation?: string;
+}
+
+interface MatchPair {
+  left: string;
+  right: string;
+}
+
+function MatchExercise({
+  exerciseNumber,
+  title,
+  pairs,
+  explanation,
+}: {
+  exerciseNumber: number;
+  title: string;
+  pairs: MatchPair[];
+  explanation?: string;
+}) {
+  const [shuffledRights] = useState<string[]>(() => {
+    const arr = pairs.map((p) => p.right);
+    if (arr.length > 1) {
+      return [...arr.slice(1), arr[0]];
+    }
+    return arr;
+  });
+  const [assignments, setAssignments] = useState<Record<number, number>>({});
+  const [selectedRightIdx, setSelectedRightIdx] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+
+  const usedRightIndices = new Set(Object.values(assignments));
+
+  const assignToSlot = (leftIdx: number, rightIdx: number) => {
+    setChecked(false);
+    setAssignments((prev) => {
+      const next = { ...prev };
+      for (const [k, v] of Object.entries(next)) {
+        if (v === rightIdx) delete next[Number(k)];
+      }
+      next[leftIdx] = rightIdx;
+      return next;
+    });
+    setSelectedRightIdx(null);
+  };
+
+  return (
+    <div className="space-y-3 rounded-md border bg-muted/20 p-4">
+      <p className="font-medium">
+        {exerciseNumber}. {title}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        Քաշիր կամ սեղմիր աջ կողմի տարբերակը և տեղադրիր համապատասխան տողում
+      </p>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-2">
+          {pairs.map((pair, pIdx) => {
+            const assignedIdx = assignments[pIdx];
+            const assigned = assignedIdx !== undefined ? shuffledRights[assignedIdx] : undefined;
+            const isCorrect = checked && assigned === pair.right;
+            const isWrong = checked && assigned !== pair.right;
+            return (
+              <div
+                key={pIdx}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const droppedIdx = Number(e.dataTransfer.getData("text/plain"));
+                  if (!Number.isNaN(droppedIdx)) assignToSlot(pIdx, droppedIdx);
+                }}
+                onClick={() => {
+                  if (selectedRightIdx !== null) {
+                    assignToSlot(pIdx, selectedRightIdx);
+                  } else if (assignedIdx !== undefined) {
+                    setChecked(false);
+                    setAssignments((prev) => {
+                      const next = { ...prev };
+                      delete next[pIdx];
+                      return next;
+                    });
+                  }
+                }}
+                className={`flex cursor-pointer items-center justify-between gap-2 rounded border px-3 py-2 text-sm transition-colors ${
+                  isCorrect
+                    ? "border-emerald-500 bg-emerald-500/15"
+                    : isWrong
+                      ? "border-red-500 bg-red-500/15"
+                      : selectedRightIdx !== null
+                        ? "border-primary/60 bg-background hover:bg-accent"
+                        : "bg-background"
+                }`}
+              >
+                <span className="font-medium">{pair.left}</span>
+                <div className="flex flex-col items-end gap-1">
+                  <span
+                    className={`rounded border px-2 py-0.5 text-xs ${
+                      assigned
+                        ? "border-solid font-medium text-foreground"
+                        : "border-dashed text-muted-foreground"
+                    }`}
+                  >
+                    {assigned || "Տեղադրել այստեղ"}
+                  </span>
+                  {isWrong && (
+                    <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                      Ճիշտը՝ {pair.right}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="space-y-2">
+          {shuffledRights.map((rightText, rIdx) => {
+            const isUsed = usedRightIndices.has(rIdx);
+            const isSelected = selectedRightIdx === rIdx;
+            return (
+              <div
+                key={rIdx}
+                draggable={!isUsed}
+                onDragStart={(e) => e.dataTransfer.setData("text/plain", String(rIdx))}
+                onClick={() => {
+                  if (!isUsed) {
+                    setSelectedRightIdx(isSelected ? null : rIdx);
+                  }
+                }}
+                className={`rounded border px-3 py-2 text-sm transition-colors ${
+                  isUsed
+                    ? "cursor-default border-dashed opacity-40"
+                    : isSelected
+                      ? "cursor-pointer border-primary bg-primary/10 font-medium"
+                      : "cursor-grab bg-background hover:bg-accent"
+                }`}
+              >
+                {rightText}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3 pt-1">
+        <button
+          type="button"
+          onClick={() => setChecked(true)}
+          className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
+        >
+          Ստուգել
+        </button>
+        {checked && explanation && (
+          <p className="text-xs text-muted-foreground">{explanation}</p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 type LessonBlock =
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; ordered?: boolean; items: string[] }
-  | { type: "callout"; variant?: "example" | "note" | "tip" | "warning"; text: string }
-  | { type: "table"; headers?: string[]; rows: string[][] };
+  | { type: "callout"; variant?: "example" | "note" | "tip" | "warning"; title?: string; text: string }
+  | { type: "table"; headers?: string[]; rows: string[][] }
+  | { type: "quiz"; title?: string; questions: QuizQuestion[] }
+  | {
+      type: "exercise";
+      id?: string;
+      exercise_type?: string;
+      question?: string;
+      options?: string[];
+      pairs?: MatchPair[];
+      correct_answer?: boolean | number | string | Record<string, string>;
+      explanation?: string;
+      title?: string;
+      questions?: QuizQuestion[];
+    };
 
 interface TrackLesson {
   number?: number;
   title?: string;
   subtitle?: string;
+  audio?: AudioItem[];
   blocks?: LessonBlock[];
 }
 
@@ -30,8 +216,12 @@ export function A1TrackSection({
   track: "Vocabulary" | "Reading" | "Writing";
   sectionLabel: string;
 }) {
+  const searchParams = useSearchParams();
+  const level = (searchParams.get("level") || "A1").toUpperCase();
+
   const [data, setData] = useState<A1Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -53,7 +243,7 @@ export function A1TrackSection({
   if (loading) {
     return (
       <section className="mx-auto max-w-5xl px-6 pb-12">
-        <p className="text-muted-foreground">Բեռնվում են A1 {sectionLabel} դասերը...</p>
+        <p className="text-muted-foreground">Բեռնվում են {level} {sectionLabel} դասերը...</p>
       </section>
     );
   }
@@ -107,8 +297,24 @@ export function A1TrackSection({
         </div>
       </div>
 
+      {lesson.audio && lesson.audio.length > 0 && (
+        <div className="space-y-2 rounded-lg border bg-muted/30 p-4">
+          <p className="text-sm font-medium">Աուդիո նյութեր՝</p>
+          <div className="space-y-2">
+            {lesson.audio.map((a, aIdx) => (
+              <div key={aIdx} className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-medium">{a.label}</span>
+                <audio controls src={a.url} className="h-9 max-w-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="space-y-4 rounded-lg border p-6 shadow-sm">
-        {(lesson.blocks || []).map((block, idx) => {
+        {(() => {
+          let exerciseCounter = 0;
+          return (lesson.blocks || []).map((block, idx) => {
           if (block.type === "heading") {
             return (
               <h3 key={idx} className="pt-2 text-lg font-semibold">
@@ -183,8 +389,104 @@ export function A1TrackSection({
               </div>
             );
           }
+          if (block.type === "quiz" || block.type === "exercise") {
+            if (block.type === "exercise" && block.pairs && block.pairs.length > 0) {
+              exerciseCounter += 1;
+              return (
+                <MatchExercise
+                  key={idx}
+                  exerciseNumber={exerciseCounter}
+                  title={block.question || block.title || "Համապատասխանեցրու (Match)"}
+                  pairs={block.pairs}
+                  explanation={block.explanation}
+                />
+              );
+            }
+
+            const questionsList: QuizQuestion[] =
+              block.questions && block.questions.length > 0
+                ? block.questions
+                : block.type === "exercise" && block.question
+                  ? [
+                      {
+                        id: block.id,
+                        type: block.exercise_type,
+                        question: block.question,
+                        options:
+                          block.options && block.options.length > 0
+                            ? block.options
+                            : block.exercise_type === "true_false" || typeof block.correct_answer === "boolean"
+                              ? ["True", "False"]
+                              : [],
+                        correct_answer:
+                          typeof block.correct_answer === "boolean"
+                            ? block.correct_answer
+                              ? 0
+                              : 1
+                            : typeof block.correct_answer === "number"
+                              ? block.correct_answer
+                              : 0,
+                        explanation: block.explanation,
+                      },
+                    ]
+                  : [];
+
+            return (
+              <div key={idx} className="space-y-4 pt-2">
+                {block.title && <h3 className="text-lg font-semibold">{block.title}</h3>}
+                <div className="space-y-4">
+                  {questionsList.map((q, qIdx) => {
+                    exerciseCounter += 1;
+                    const displayNum = exerciseCounter;
+                    const qKey = `${lessonNumber}-${idx}-${q.id || qIdx}`;
+                    const chosen = selectedAnswers[qKey];
+                    const isAnswered = chosen !== undefined;
+                    return (
+                      <div key={qKey} className="space-y-2 rounded-md border bg-muted/20 p-4">
+                        <p className="font-medium">
+                          {displayNum}. {q.question}
+                        </p>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {q.options.map((opt, oIdx) => {
+                            const isSelected = chosen === oIdx;
+                            const isCorrect = oIdx === q.correct_answer;
+                            let btnClass = "border bg-background hover:bg-accent";
+                            if (isAnswered) {
+                              if (isCorrect) {
+                                btnClass = "border-emerald-500 bg-emerald-500/15 font-medium text-emerald-900 dark:text-emerald-200";
+                              } else {
+                                btnClass = isSelected
+                                  ? "border-red-500 bg-red-500/20 font-medium text-red-900 dark:text-red-200"
+                                  : "border-red-300 bg-red-500/10 text-red-900/80 dark:text-red-200/80";
+                              }
+                            }
+                            return (
+                              <button
+                                key={oIdx}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedAnswers((prev) => ({ ...prev, [qKey]: oIdx }))
+                                }
+                                className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${btnClass}`}
+                              >
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {isAnswered && q.explanation && (
+                          <p className="pt-1 text-xs text-muted-foreground">{q.explanation}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
           return null;
-        })}
+        });
+        })()}
       </div>
     </section>
   );

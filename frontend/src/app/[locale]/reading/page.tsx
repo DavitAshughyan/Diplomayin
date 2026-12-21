@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 import { A1TrackSection } from "@/components/sections/A1TrackSection";
 import {
@@ -29,7 +30,9 @@ export default async function ReadingPage({
   return (
     <>
       <SectionOverviewPage slug="reading" locale={activeLocale} />
-      <A1TrackSection track="Reading" sectionLabel="ընթերցանության" />
+      <Suspense fallback={null}>
+        <A1TrackSection track="Reading" sectionLabel="ընթերցանության" />
+      </Suspense>
     </>
   );
 }
