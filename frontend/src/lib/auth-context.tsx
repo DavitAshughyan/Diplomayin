@@ -15,14 +15,17 @@ import {
   authApi,
   type AuthUser,
   type ForgotPasswordResponse,
+  type GuestMigrationResponse,
   type MessageResponse,
   type TokenResponse,
 } from "@/lib/auth-api";
+import { clearGuestState, getGuestState, hasGuestProgress } from "@/lib/guest-storage";
 
 interface AuthContextValue {
   user: AuthUser | null;
   accessToken: string | null;
   isLoading: boolean;
+  lastMigrationResult: GuestMigrationResponse | null;
   login: (email: string, password: string) => Promise<TokenResponse>;
   register: (email: string, password: string) => Promise<TokenResponse>;
   logout: () => Promise<void>;
@@ -38,9 +41,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [lastMigrationResult, setLastMigrationResult] =
+    useState<GuestMigrationResponse | null>(null);
 
   const accessTokenRef = useRef<string | null>(null);
   const refreshInFlightRef = useRef<Promise<TokenResponse | null> | null>(null);
+  const migrationInFlightRef = useRef<Promise<GuestMigrationResponse | null> | null>(null);
 
   const applySession = useCallback((session: TokenResponse | null) => {
     const nextToken = session?.access_token ?? null;
@@ -48,6 +54,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAccessToken(nextToken);
     setUser(session?.user ?? null);
   }, []);
+
+  const syncGuestStateIfNeeded = useCallback(
+    async (token: string): Promise<GuestMigrationResponse | null> => {
+      const guestState = getGuestState();
+      if (!hasGuestProgress(guestState)) {
+        return null;
+      }
+
+      if (migrationInFlightRef.current) {
+        return migrationInFlightRef.current;
+      }
+
+      const promise = (async () => {
+        try {
+          const result = await authApi.migrateGuest(token, guestState);
+          if (result.migrated) {
+            clearGuestState();
+            setLastMigrationResult(result);
+          }
+          return result;
+        } catch {
+          // Keep lewa_guest_state_v1 intact if network fails so nothing is lost
+          return null;
+        } finally {
+          migrationInFlightRef.current = null;
+        }
+      })();
+
+      migrationInFlightRef.current = promise;
+      return promise;
+    },
+    [],
+  );
 
   const refreshSession = useCallback(async (): Promise<TokenResponse | null> => {
     if (refreshInFlightRef.current) {
@@ -58,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const session = await authApi.refresh();
         applySession(session);
+        await syncGuestStateIfNeeded(session.access_token);
         return session;
       } catch {
         applySession(null);
@@ -69,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     refreshInFlightRef.current = promise;
     return promise;
-  }, [applySession]);
+  }, [applySession, syncGuestStateIfNeeded]);
 
   useEffect(() => {
     let active = true;
@@ -88,18 +128,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string) => {
       const session = await authApi.login(email, password);
       applySession(session);
+      await syncGuestStateIfNeeded(session.access_token);
       return session;
     },
-    [applySession],
+    [applySession, syncGuestStateIfNeeded],
   );
 
   const register = useCallback(
     async (email: string, password: string) => {
       const session = await authApi.register(email, password);
       applySession(session);
+      await syncGuestStateIfNeeded(session.access_token);
       return session;
     },
-    [applySession],
+    [applySession, syncGuestStateIfNeeded],
   );
 
   const logout = useCallback(async () => {
@@ -107,6 +149,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await authApi.logout();
     } finally {
       applySession(null);
+      setLastMigrationResult(null);
     }
   }, [applySession]);
 
@@ -150,6 +193,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         accessToken,
         isLoading,
+        lastMigrationResult,
         login,
         register,
         logout,

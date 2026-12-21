@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useGuestState } from "@/hooks/use-guest-state";
 
 interface AudioItem {
   label: string;
@@ -22,6 +23,7 @@ type LessonBlock =
   | { type: "faq"; title?: string; items: { question: string; answer: string }[] };
 
 interface GrammarLesson {
+  id?: string;
   number: number;
   level: string;
   track: string;
@@ -40,6 +42,7 @@ interface A0Response {
 export function A0GrammarSection() {
   const searchParams = useSearchParams();
   const level = (searchParams.get("level") || "A0").toUpperCase();
+  const { guestState, isHydrated, toggleLessonCompleted } = useGuestState();
 
   const [data, setData] = useState<A0Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -94,6 +97,10 @@ export function A0GrammarSection() {
   const lesson = data.grammar[currentIndex];
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < data.grammar.length - 1;
+  const lessonStorageId =
+    lesson.id || `${data.level.toLowerCase()}-grammar-${lesson.number}`;
+  const isLessonCompleted =
+    isHydrated && guestState.completed_lessons.includes(lessonStorageId);
 
   const alphabetByLetter = new Map<string, string>();
   (lesson.alphabet_audio || []).forEach((a) => {
@@ -182,7 +189,18 @@ export function A0GrammarSection() {
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => toggleLessonCompleted(lessonStorageId)}
+            className={`rounded-md border px-3 py-1.5 text-sm font-medium transition ${
+              isLessonCompleted
+                ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700"
+                : "hover:bg-accent"
+            }`}
+          >
+            {isLessonCompleted ? "Ավարտված է ✓" : "Նշել ավարտված"}
+          </button>
           <button
             type="button"
             disabled={!hasPrev}

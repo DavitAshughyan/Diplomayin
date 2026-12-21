@@ -1,5 +1,8 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+import type { GuestStateV1 } from "@/lib/guest-storage";
+
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000")
+  .replace(/\/+$/, "")
+  .replace(/\/api\/v1$/, "");
 
 export interface AuthUser {
   id: string;
@@ -22,6 +25,16 @@ export interface ForgotPasswordResponse {
 
 export interface MessageResponse {
   message: string;
+}
+
+export interface GuestMigrationResponse {
+  migrated: boolean;
+  preferences_updated: boolean;
+  lessons_merged: number;
+  tests_merged: number;
+  bookmarks_merged: number;
+  current_level: string;
+  card_layout_order: string[];
 }
 
 export class ApiError extends Error {
@@ -117,6 +130,16 @@ export const authApi = {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
+    });
+  },
+
+  migrateGuest(accessToken: string, payload: GuestStateV1): Promise<GuestMigrationResponse> {
+    return requestJson<GuestMigrationResponse>("/api/v1/auth/migrate-guest", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(payload),
     });
   },
 };

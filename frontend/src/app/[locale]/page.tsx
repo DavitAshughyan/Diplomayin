@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import { AuthStatusPanel } from "@/components/auth/AuthStatusPanel";
+import { OrderedSectionCards } from "@/components/home/OrderedSectionCards";
 import { SectionCard } from "@/components/home/SectionCard";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -87,11 +88,12 @@ export default async function Home({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {CORE_TRACKS.map((track) => (
-            <SectionCard key={track.slug} section={track} locale={activeLocale} />
-          ))}
-        </div>
+        <OrderedSectionCards
+          items={CORE_TRACKS.map((track) => ({
+            slug: track.slug,
+            node: <SectionCard section={track} locale={activeLocale} />,
+          }))}
+        />
       </section>
 
       {/* Songs & Tests/Exams */}

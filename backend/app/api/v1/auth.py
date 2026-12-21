@@ -22,6 +22,8 @@ from app.models.user import User, UserPreferences
 from app.schemas.auth import (
     ForgotPasswordRequest,
     ForgotPasswordResponse,
+    GuestMigrationRequest,
+    GuestMigrationResponse,
     LoginRequest,
     MessageResponse,
     RegisterRequest,
@@ -29,6 +31,7 @@ from app.schemas.auth import (
     TokenResponse,
     UserOut,
 )
+from app.services.guest_migration import migrate_guest_state
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -228,3 +231,13 @@ async def reset_password(
 async def read_current_user(current_user: User = Depends(get_current_user)):
     """Return the currently authenticated user's profile."""
     return current_user
+
+
+@router.post("/migrate-guest", response_model=GuestMigrationResponse)
+async def migrate_guest(
+    payload: GuestMigrationRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Idempotently merge guest Local Storage state (lewa_guest_state_v1) into the user's account."""
+    return await migrate_guest_state(db=db, user=current_user, payload=payload)

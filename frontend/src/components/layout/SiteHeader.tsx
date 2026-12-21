@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { GraduationCap, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { GraduationCap, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
@@ -79,9 +79,24 @@ export function SiteHeader() {
           ) : null}
         </nav>
 
-        {/* Desktop Language Switcher & Auth Actions */}
+        {/* Desktop Language Switcher, Settings & Auth Actions */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageSwitcher />
+
+          <Link
+            href="/settings"
+            aria-label={tNav("settings")}
+            title={tNav("settings")}
+            aria-current={isActive("/settings") ? "page" : undefined}
+            className={cn(
+              "inline-flex size-8 items-center justify-center rounded-lg border transition",
+              isActive("/settings")
+                ? "border-zinc-950 bg-zinc-950 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
+            )}
+          >
+            <Settings className="size-4" aria-hidden="true" />
+          </Link>
 
           {isLoading ? (
             <span className="text-xs text-zinc-400">...</span>
@@ -119,6 +134,21 @@ export function SiteHeader() {
         {/* Tablet & Mobile Controls (<1024px) */}
         <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher />
+          <Link
+            href="/settings"
+            onClick={handleCloseMenu}
+            aria-label={tNav("settings")}
+            title={tNav("settings")}
+            aria-current={isActive("/settings") ? "page" : undefined}
+            className={cn(
+              "inline-flex size-9 items-center justify-center rounded-lg border transition",
+              isActive("/settings")
+                ? "border-zinc-950 bg-zinc-950 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                : "border-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800",
+            )}
+          >
+            <Settings className="size-4" aria-hidden="true" />
+          </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -180,6 +210,20 @@ export function SiteHeader() {
                 {tNav("learningSpace")}
               </Link>
             ) : null}
+            <Link
+              href="/settings"
+              onClick={handleCloseMenu}
+              aria-current={isActive("/settings") ? "page" : undefined}
+              className={cn(
+                "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium sm:col-span-2",
+                isActive("/settings")
+                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                  : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900",
+              )}
+            >
+              <Settings className="size-4" aria-hidden="true" />
+              {tNav("settings")}
+            </Link>
           </nav>
 
           <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">

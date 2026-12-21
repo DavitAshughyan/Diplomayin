@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useGuestState } from "@/hooks/use-guest-state";
 
 interface AudioItem {
   id?: string;
@@ -372,6 +373,7 @@ type LessonBlock =
     };
 
 interface TrackLesson {
+  id?: string;
   number?: number;
   title?: string;
   subtitle?: string;
@@ -395,6 +397,7 @@ export function A1TrackSection({
 }) {
   const searchParams = useSearchParams();
   const level = (searchParams.get("level") || "A1").toUpperCase();
+  const { guestState, isHydrated, toggleLessonCompleted } = useGuestState();
 
   const [data, setData] = useState<A1Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -438,6 +441,10 @@ export function A1TrackSection({
   const hasNext = currentIndex < data.lessons.length - 1;
   const lessonNumber = lesson.number ?? currentIndex + 1;
   const lessonTitle = lesson.title || `Դաս ${lessonNumber}`;
+  const lessonStorageId =
+    lesson.id || `${level.toLowerCase()}-${track.toLowerCase()}-${lessonNumber}`;
+  const isLessonCompleted =
+    isHydrated && guestState.completed_lessons.includes(lessonStorageId);
 
   return (
     <section className="mx-auto max-w-5xl space-y-6 px-6 pb-14">
@@ -454,7 +461,18 @@ export function A1TrackSection({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => toggleLessonCompleted(lessonStorageId)}
+            className={`rounded-md border px-3 py-1.5 text-sm font-medium transition ${
+              isLessonCompleted
+                ? "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700"
+                : "hover:bg-accent"
+            }`}
+          >
+            {isLessonCompleted ? "Ավարտված է ✓" : "Նշել ավարտված"}
+          </button>
           <button
             type="button"
             disabled={!hasPrev}

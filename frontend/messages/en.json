@@ -24,6 +24,7 @@
     "songs": "Songs",
     "exams": "Tests & Exams",
     "learningSpace": "My Learning Space",
+    "settings": "Settings",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
@@ -173,5 +174,26 @@
     "mistakeDesc": "Categorized error log with AI-assisted explanations and spaced review.",
     "profileTitle": "Profile & Preferences",
     "profileDesc": "Interface language, current & target CEFR levels, and topic interests."
+  },
+  "Guest": {
+    "badge": "Progress",
+    "placementLabel": "Placement Level",
+    "notSet": "Not set",
+    "lessons": "Lessons",
+    "tests": "Tests",
+    "words": "Words",
+    "syncHint": "Saved locally in your browser and synced automatically when you sign in or register.",
+    "migratedNotice": "Guest progress synced to your account and cleared from Local Storage.",
+    "moveEarlier": "Move card earlier",
+    "moveLater": "Move card later",
+    "resetOrder": "Reset card order",
+    "clearProgress": "Clear local guest progress"
+  },
+  "Settings": {
+    "title": "Settings",
+    "subtitle": "Manage your learning level, local guest progress, and interface preferences.",
+    "languageTitle": "Interface Language",
+    "languageDesc": "Choose the display language for menus and instructions.",
+    "accountTitle": "Account & Sync Status"
   }
 }
