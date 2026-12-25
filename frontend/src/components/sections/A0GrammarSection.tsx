@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useGuestState } from "@/hooks/use-guest-state";
+import { Link } from "@/i18n/navigation";
 
 interface AudioItem {
   label: string;
@@ -20,7 +21,30 @@ type LessonBlock =
   | { type: "list"; ordered?: boolean; items: string[] }
   | { type: "callout"; variant?: "example" | "note" | "tip" | "warning"; title?: string; text: string }
   | { type: "table"; headers?: string[]; rows: string[][] }
-  | { type: "faq"; title?: string; items: { question: string; answer: string }[] };
+  | { type: "faq"; title?: string; items: { question: string; answer: string }[] }
+  | {
+      type: "common_mistakes";
+      title?: string;
+      items: { incorrect: string; correct: string; explanation?: string }[];
+    };
+
+interface QuizQuestion {
+  id?: number | string;
+  type?: string;
+  question: string;
+  options: string[];
+  correct_answer: number;
+  explanation?: string;
+}
+
+interface AssessmentBlock {
+  type?: string;
+  title?: string;
+  description?: string;
+  question_count?: number;
+  passing_score?: number;
+  questions: QuizQuestion[];
+}
 
 interface GrammarLesson {
   id?: string;
@@ -29,6 +53,7 @@ interface GrammarLesson {
   track: string;
   title: string;
   blocks: LessonBlock[];
+  assessment?: AssessmentBlock;
   audio?: AudioItem[];
   alphabet_audio?: AlphabetAudioItem[];
 }
@@ -46,6 +71,8 @@ export function A0GrammarSection() {
 
   const [data, setData] = useState<A0Response | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedA1Index, setSelectedA1Index] = useState<number | null>(null);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -53,6 +80,7 @@ export function A0GrammarSection() {
     setLoading(true);
     setError(null);
     setCurrentIndex(0);
+    setSelectedA1Index(null);
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
     const endpoint = level === "A1" ? `${apiUrl}/a1?track=Grammar` : `${apiUrl}/a0`;
 
@@ -94,9 +122,124 @@ export function A0GrammarSection() {
     );
   }
 
-  const lesson = data.grammar[currentIndex];
-  const hasPrev = currentIndex > 0;
-  const hasNext = currentIndex < data.grammar.length - 1;
+  if ((level === "A0" || level === "A1") && selectedA1Index === null) {
+    const completedCount = data.grammar.filter((item) => {
+      const id = item.id || `${level.toLowerCase()}-${item.track.toLowerCase()}-${item.number}`;
+      return isHydrated && guestState.completed_lessons.includes(id);
+    }).length;
+    const totalCount = data.grammar.length;
+    const pathPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+    const nextIdx = data.grammar.findIndex((item) => {
+      const id = item.id || `${level.toLowerCase()}-${item.track.toLowerCase()}-${item.number}`;
+      return !(isHydrated && guestState.completed_lessons.includes(id));
+    });
+
+    return (
+      <section className="mx-auto w-full max-w-5xl space-y-8 px-4 pb-14 sm:px-6 lg:px-8">
+        <div className="space-y-4 border-b pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {level} Մակարդակ • {totalCount} Դաս
+              </span>
+              <h2 className="text-2xl font-bold tracking-tight">Քերականության ուսումնական ճանապարհ</h2>
+            </div>
+            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              Ավարտված՝ {completedCount} / {totalCount} ({pathPercent}%)
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full bg-emerald-500 transition-all duration-300"
+              style={{ width: `${pathPercent}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="relative mx-auto max-w-3xl space-y-6">
+          <div className="absolute top-6 bottom-6 left-6 w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-emerald-500/60 via-primary/40 to-muted md:left-1/2" />
+          {data.grammar.map((item, idx) => {
+            const itemStorageId =
+              item.id || `${level.toLowerCase()}-${item.track.toLowerCase()}-${item.number}`;
+            const completed = isHydrated && guestState.completed_lessons.includes(itemStorageId);
+            const isCurrent = idx === nextIdx;
+            const isRight = idx % 2 === 1;
+
+            return (
+              <div
+                key={`${item.number}-${idx}`}
+                className={`relative flex items-center pl-14 md:pl-0 ${
+                  isRight ? "md:justify-end" : "md:justify-start"
+                }`}
+              >
+                <div
+                  className={`absolute left-6 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-2 text-sm font-bold shadow-sm transition-transform md:left-1/2 ${
+                    completed
+                      ? "border-emerald-500 bg-emerald-500 text-white"
+                      : isCurrent
+                        ? "scale-110 border-primary bg-primary text-primary-foreground ring-4 ring-primary/20"
+                        : "border-muted-foreground/30 bg-background text-muted-foreground"
+                  }`}
+                >
+                  {completed ? "✓" : item.number}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedA1Index(idx)}
+                  className={`group flex w-full flex-col gap-2 rounded-xl border p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:w-[44%] ${
+                    completed
+                      ? "border-emerald-500/40 bg-emerald-500/5"
+                      : isCurrent
+                        ? "border-primary bg-primary/5 ring-1 ring-primary/30"
+                        : "bg-card hover:border-primary/40"
+                  }`}
+                >
+                  <div className="flex items-center justify-end gap-2">
+                    {completed ? (
+                      <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                        Ավարտված
+                      </span>
+                    ) : isCurrent ? (
+                      <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-medium text-primary-foreground">
+                        Հաջորդ քայլ
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3 className="text-base font-semibold group-hover:text-primary">{item.title}</h3>
+                  <span className="text-xs font-medium text-primary">
+                    {completed ? "Կրկնել դասը →" : "Բացել դասը →"}
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+
+          {(level === "A0" || level === "A1") && (
+            <div className="relative flex items-center pl-14 pt-6 md:justify-center md:pl-0 md:pt-14">
+              <div className="absolute top-0 left-6 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-amber-500 bg-amber-500 text-sm font-bold text-white shadow-sm md:left-1/2">
+                ★
+              </div>
+              <Link
+                href="/exams"
+                className="flex w-full flex-col gap-1.5 rounded-xl border-2 border-amber-500/50 bg-amber-500/10 p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md md:w-[60%] md:text-center"
+              >
+                <h3 className="text-base font-bold">
+                  {level} Քերականության ամփոփիչ թեստ
+                </h3>
+                <span className="text-xs font-medium text-primary">Անցնել թեստին →</span>
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  const activeIdx = level === "A0" || level === "A1" ? (selectedA1Index ?? 0) : currentIndex;
+  const lesson = data.grammar[activeIdx];
+  const hasPrev = activeIdx > 0;
+  const hasNext = activeIdx < data.grammar.length - 1;
   const lessonStorageId =
     lesson.id || `${data.level.toLowerCase()}-grammar-${lesson.number}`;
   const isLessonCompleted =
@@ -201,10 +344,25 @@ export function A0GrammarSection() {
           >
             {isLessonCompleted ? "Ավարտված է ✓" : "Նշել ավարտված"}
           </button>
+          {(level === "A0" || level === "A1") && (
+            <button
+              type="button"
+              onClick={() => setSelectedA1Index(null)}
+              className="rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-accent"
+            >
+              ← Ճանապարհ
+            </button>
+          )}
           <button
             type="button"
             disabled={!hasPrev}
-            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            onClick={() => {
+              if (level === "A0" || level === "A1") {
+                setSelectedA1Index((i) => Math.max(0, (i ?? 0) - 1));
+              } else {
+                setCurrentIndex((i) => Math.max(0, i - 1));
+              }
+            }}
             className="rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             ← Նախորդ դաս
@@ -212,7 +370,13 @@ export function A0GrammarSection() {
           <button
             type="button"
             disabled={!hasNext}
-            onClick={() => setCurrentIndex((i) => Math.min(data.grammar.length - 1, i + 1))}
+            onClick={() => {
+              if (level === "A0" || level === "A1") {
+                setSelectedA1Index((i) => Math.min(data.grammar.length - 1, (i ?? 0) + 1));
+              } else {
+                setCurrentIndex((i) => Math.min(data.grammar.length - 1, i + 1));
+              }
+            }}
             className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Հաջորդ դաս →
@@ -257,7 +421,7 @@ export function A0GrammarSection() {
       )}
 
       <div className="space-y-4 rounded-lg border p-6 shadow-sm">
-        {lesson.blocks.map((block, idx) => {
+        {(lesson.blocks || []).map((block, idx) => {
           if (block.type === "heading") {
             return (
               <h3 key={idx} className="pt-2 text-lg font-semibold">
@@ -303,6 +467,30 @@ export function A0GrammarSection() {
               >
                 {block.title && <p className="mb-1 font-semibold">{block.title}</p>}
                 <p>{block.text}</p>
+              </div>
+            );
+          }
+          if (block.type === "common_mistakes") {
+            return (
+              <div key={idx} className="space-y-3 pt-2">
+                {block.title && <h3 className="text-lg font-semibold">{block.title}</h3>}
+                <div className="space-y-3">
+                  {(block.items || []).map((item, mIdx) => (
+                    <div key={mIdx} className="space-y-1.5 rounded-md border bg-muted/20 p-3.5 text-sm">
+                      <p className="text-red-600 dark:text-red-400">
+                        <span className="font-semibold">✗ Սխալ՝</span> {item.incorrect}
+                      </p>
+                      <p className="text-emerald-600 dark:text-emerald-400">
+                        <span className="font-semibold">✓ Ճիշտ՝</span> {item.correct}
+                      </p>
+                      {item.explanation && (
+                        <p className="pt-0.5 text-xs leading-relaxed text-muted-foreground">
+                          {item.explanation}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             );
           }
@@ -523,12 +711,115 @@ export function A0GrammarSection() {
         })}
       </div>
 
+      {lesson.assessment && lesson.assessment.questions && lesson.assessment.questions.length > 0 && (
+        <div className="space-y-4 rounded-lg border p-6 shadow-sm">
+          <div className="space-y-1 border-b pb-3">
+            <h3 className="text-xl font-semibold">
+              {lesson.assessment.title || "Ստուգիր գիտելիքներդ"}
+            </h3>
+            {lesson.assessment.description && (
+              <p className="text-sm text-muted-foreground">{lesson.assessment.description}</p>
+            )}
+          </div>
+          {(() => {
+            const totalQ = lesson.assessment.questions.length;
+            const answeredQ = lesson.assessment.questions.filter(
+              (q, qIdx) => selectedAnswers[`${level}-${lesson.number}-${q.id ?? qIdx}`] !== undefined
+            ).length;
+            const percent = totalQ > 0 ? Math.round((answeredQ / totalQ) * 100) : 0;
+            return (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                  <span>
+                    Պատասխանված՝ {answeredQ} / {totalQ}
+                  </span>
+                  <span>{percent}%</span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full bg-primary transition-all duration-300"
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })()}
+          <div className="space-y-4">
+            {lesson.assessment.questions.map((q, qIdx) => {
+              const qKey = `${level}-${lesson.number}-${q.id ?? qIdx}`;
+              const chosen = selectedAnswers[qKey];
+              const isAnswered = chosen !== undefined;
+              return (
+                <div key={qKey} className="space-y-2 rounded-md border bg-muted/20 p-4">
+                  <p className="font-medium">
+                    {qIdx + 1}. {q.question}
+                  </p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {q.options.map((opt, oIdx) => {
+                      const isSelected = chosen === oIdx;
+                      const isCorrect = oIdx === q.correct_answer;
+                      let btnClass = "border bg-background hover:bg-accent";
+                      if (isAnswered) {
+                        if (isCorrect) {
+                          btnClass =
+                            "border-emerald-500 bg-emerald-500/15 font-medium text-emerald-900 dark:text-emerald-200";
+                        } else {
+                          btnClass = isSelected
+                            ? "border-red-500 bg-red-500/20 font-medium text-red-900 dark:text-red-200"
+                            : "border-red-300 bg-red-500/10 text-red-900/80 dark:text-red-200/80";
+                        }
+                      }
+                      return (
+                        <button
+                          key={oIdx}
+                          type="button"
+                          onClick={() =>
+                            setSelectedAnswers((prev) => ({ ...prev, [qKey]: oIdx }))
+                          }
+                          className={`rounded-md px-3 py-2 text-left text-sm transition-colors ${btnClass}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {isAnswered && q.explanation && (
+                    <p className="pt-1 text-xs text-muted-foreground">{q.explanation}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {(() => {
+            const totalQ = lesson.assessment.questions.length;
+            const answeredQ = lesson.assessment.questions.filter(
+              (q, qIdx) => selectedAnswers[`${level}-${lesson.number}-${q.id ?? qIdx}`] !== undefined
+            ).length;
+            if (answeredQ === 0) return null;
+            const correctQ = lesson.assessment.questions.filter(
+              (q, qIdx) =>
+                selectedAnswers[`${level}-${lesson.number}-${q.id ?? qIdx}`] === q.correct_answer
+            ).length;
+            const correctPercent = totalQ > 0 ? Math.round((correctQ / totalQ) * 100) : 0;
+            return (
+              <div className="border-t pt-3 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                Ճիշտ պատասխաններ՝ {correctQ} / {totalQ} ({correctPercent}%)
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
       <div className="flex items-center justify-between pt-2">
         <button
           type="button"
           disabled={!hasPrev}
           onClick={() => {
-            setCurrentIndex((i) => Math.max(0, i - 1));
+            if (level === "A0" || level === "A1") {
+              setSelectedA1Index((i) => Math.max(0, (i ?? 0) - 1));
+            } else {
+              setCurrentIndex((i) => Math.max(0, i - 1));
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
@@ -539,7 +830,11 @@ export function A0GrammarSection() {
           type="button"
           disabled={!hasNext}
           onClick={() => {
-            setCurrentIndex((i) => Math.min(data.grammar.length - 1, i + 1));
+            if (level === "A0" || level === "A1") {
+              setSelectedA1Index((i) => Math.min(data.grammar.length - 1, (i ?? 0) + 1));
+            } else {
+              setCurrentIndex((i) => Math.min(data.grammar.length - 1, i + 1));
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"

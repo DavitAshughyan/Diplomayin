@@ -1,4 +1,5 @@
 import json
+import random
 
 from fastapi import APIRouter, HTTPException
 
@@ -70,4 +71,41 @@ async def get_a0_content():
         "track": "grammar",
         "total_lessons": len(grammar),
         "grammar": grammar,
+    }
+
+
+@router.get("/final-test")
+async def get_a0_final_test():
+    """Fetch A0 Grammar final test from R2."""
+    prefix = "a0/final_test/"
+    try:
+        client = get_r2_client()
+        paginator = client.get_paginator("list_objects_v2")
+        keys = sorted(
+            obj["Key"]
+            for page in paginator.paginate(Bucket=settings.R2_BUCKET_NAME, Prefix=prefix)
+            for obj in page.get("Contents", [])
+            if obj["Key"].endswith(".json")
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Failed to connect to R2: {exc}") from exc
+
+    all_questions: list[dict] = []
+    for key in keys:
+        obj = client.get_object(Bucket=settings.R2_BUCKET_NAME, Key=key)
+        data = json.loads(obj["Body"].read().decode("utf-8"))
+        for q in data.get("questions", []):
+            if "audio_r2_key" in q:
+                q["audio_url"] = build_r2_public_url(q["audio_r2_key"])
+            all_questions.append(q)
+
+    random.shuffle(all_questions)
+    selected = all_questions[:30]
+
+    return {
+        "level": "A0",
+        "track": "grammar_final_test",
+        "title": "A0 Քերականության ամփոփիչ թեստ",
+        "total_questions": len(selected),
+        "questions": selected,
     }
